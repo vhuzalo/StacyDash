@@ -113,6 +113,8 @@ required_files=(
   "WIDGETS/StacyDashV4/ui.lua"
   "WIDGETS/StacyDashV4/leds.lua"
   "WIDGETS/StacyDashV4/elrs.lua"
+  "WIDGETS/StacyDashV4/layout_800x480.lua"
+  "WIDGETS/StacyDashV4/layout_480x320.lua"
   "WIDGETS/StacyDashV4/default.png"
   "flights-count.csv"
 )

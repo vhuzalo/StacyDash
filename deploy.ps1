@@ -100,7 +100,7 @@ try {
     }
 
     $widget = 'WIDGETS\StacyDashV4'
-    $requiredFiles = @('main.lua', 'flights.lua', 'status.lua', 'themes.lua', 'ui.lua', 'leds.lua', 'elrs.lua', 'default.png') |
+    $requiredFiles = @('main.lua', 'flights.lua', 'status.lua', 'themes.lua', 'ui.lua', 'leds.lua', 'elrs.lua', 'layout_800x480.lua', 'layout_480x320.lua', 'default.png') |
         ForEach-Object { Join-Path $widget $_ }
     foreach ($relativePath in ($requiredFiles + 'flights-count.csv')) {
         if (-not (Test-Path -LiteralPath (Join-Path $PSScriptRoot $relativePath) -PathType Leaf)) {

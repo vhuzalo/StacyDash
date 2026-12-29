@@ -1,5 +1,6 @@
 -- Minimal EdgeTX/LVGL host simulation for the Nitro temperature tiles.
-LCD_W, LCD_H = 800, 480
+-- Also run for the TX15: lua5.2 -e "LCD_W,LCD_H=480,320" <this file>
+LCD_W, LCD_H = LCD_W or 800, LCD_H or 480
 BOLD, SMLSIZE, MIDSIZE, DBLSIZE = 1, 2, 4, 8
 VALUE, BOOL, CHOICE, STRING, SOURCE = 0, 2, 10, 3, 1
 RIGHT, CENTER, CENTERED = 16, 32, 32
@@ -113,7 +114,7 @@ local function countText(expected)
 end
 
 local dashboard = assert(loadfile("WIDGETS/StacyDashV4/main.lua"))()
-local widget = dashboard.create({ w = 800, h = 480 }, options(2))
+local widget = dashboard.create({ w = LCD_W, h = LCD_H }, options(2))
 local function sample()
   now = now + 20
   dashboard.refresh(widget)
@@ -147,7 +148,7 @@ for _, label in ipairs(labels) do
   if label.properties.text == "Temp 1" then first = label.properties end
   if label.properties.text == "Temp 2" then second = label.properties end
 end
-assert(first.x + first.w < second.x and second.x + second.w <= 790)
+assert(first.x + first.w < second.x and second.x + second.w <= LCD_W)
 
 telemetry.EscT, telemetry.BecT = 55, 52
 sample()

@@ -1,10 +1,12 @@
 -- EdgeTX/LVGL host simulation for the internal ExpressLRS diagnostics view.
-LCD_W, LCD_H = 800, 480
+-- Also run for the TX15: lua5.2 -e "LCD_W,LCD_H=480,320" <this file>
+LCD_W, LCD_H = LCD_W or 800, LCD_H or 480
 BOLD, SMLSIZE, MIDSIZE, DBLSIZE = 1, 2, 4, 8
 VALUE, BOOL, CHOICE, STRING, SOURCE = 0, 2, 10, 3, 1
 RIGHT, CENTER, CENTERED = 16, 32, 32
 EVT_TOUCH_TAP, EVT_TOUCH_SLIDE = 101, 102
 
+local signalX = LCD_W == 480 and 436 or 730
 local now, labels, buttons = 0, {}, {}
 local telemetry, current, elrsPosition = {}, {}, -1024
 
@@ -107,14 +109,14 @@ telemetry = {
 }
 
 local dashboard = assert(loadfile("WIDGETS/StacyDashV4/main.lua"))()
-local widget = dashboard.create({ w=800, h=480 }, options(1))
+local widget = dashboard.create({ w = LCD_W, h = LCD_H }, options(1))
 dashboard.update(widget, options(1))
 assertText("HEADSPEED RPM")
 
 -- Only a tap in the signal hitbox opens diagnostics.
-dashboard.refresh(widget, EVT_TOUCH_SLIDE, { x=730, y=20 })
+dashboard.refresh(widget, EVT_TOUCH_SLIDE, { x=signalX, y=20 })
 assert(not hasText("UPLINK LQ"), "slide must not switch views")
-assert(pressAt(730, 20), "signal must expose an LVGL press control")
+assert(pressAt(signalX, 20), "signal must expose an LVGL press control")
 dashboard.refresh(widget, 0, nil)
 assertText("UPLINK LQ")
 assertText("ELRS Test")

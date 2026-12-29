@@ -1,5 +1,4 @@
 local W, H = LCD_W or 800, LCD_H or 480
-local SUPPORTED_LCD_W, SUPPORTED_LCD_H = 800, 480
 local BOLD         = rawget(_G, "BOLD")         or BOLD         or 0
 local SMLSIZE      = rawget(_G, "SMLSIZE")      or SMLSIZE      or 0
 local MIDSIZE      = rawget(_G, "MIDSIZE")      or MIDSIZE      or 0
@@ -63,6 +62,9 @@ MODULE.themes = MODULE.load("themes")
 MODULE.ui = MODULE.load("ui")
 MODULE.leds = MODULE.load("leds")
 MODULE.elrs = MODULE.load("elrs")
+-- One layout per supported screen; each radio loads only its own file.
+MODULE.layoutName = W == 800 and H == 480 and "layout_800x480"
+                    or W == 480 and H == 320 and "layout_480x320" or nil
 local GOV_COLOR = {}
 local GOV_FALLBACK = {}
 local themeAccent = nil
@@ -2132,31 +2134,33 @@ local function setPanel(panel, bg, border)
   MODULE.uiService:setPanel(panel, bg, border)
 end
 
-local SIG_HEIGHTS = { 6, 10, 14, 18 }
+MODULE.fonts = {
+  small=SMLSIZE, bold=BOLD, mid=MIDSIZE,
+  smallBold=SMLSIZE + BOLD, midBold=MIDSIZE + BOLD, doubleBold=DBLSIZE + BOLD,
+  center=CENTERED, right=RIGHT,
+}
 local function buildTopBar()
-  local y, h = L.top.y, L.top.h
-  local centerY = y + h / 2
-  -- LVGL fonts carry more top leading than lcd.drawText(); compensate so the
-  -- glyphs occupy the same top-bar baseline as the original dashboard.
-  V.modelName = newLabel(L.top.x, y - 2, 260, "", SMLSIZE + BOLD, C_TEXT)
-  V.timer = newLabel(W / 2 - 100, y - 9, 200, "", MIDSIZE + BOLD, C_TEXT, CENTERED)
-  V.armState = newLabel(W / 2 + 100, y - 3, 200, "", SMLSIZE + BOLD,
-                        C_TEXT, CENTERED)
+  local t = L.top
+  local centerY = t.y + t.h / 2
+  -- LVGL fonts carry more top leading than lcd.drawText(); the layout offsets
+  -- compensate so glyphs keep the top-bar baseline of the original dashboard.
+  V.modelName = newLabel(t.nameX, t.nameY, t.nameW, "", t.nameFont, C_TEXT)
+  V.timer = newLabel(t.timerX, t.timerY, t.timerW, "", t.timerFont, C_TEXT, CENTERED)
+  V.armState = newLabel(t.armX, t.armY, t.armW, "", t.armFont, C_TEXT, CENTERED)
   -- A compact vertical battery sits at the far right. Rotating the original
   -- glyph counter-clockwise puts its terminal on top and makes charge fill
   -- bottom-to-top. Signal quality occupies the space immediately to its left.
-  local battW, battH = 20, 28
-  local terminalW, terminalH = 10, 3
-  local totalBattH = battH + terminalH + 1
-  local battX = W - L.top.x - battW
-  local battY = centerY - totalBattH / 2 + terminalH + 1
-  local sigX = battX - 14 - 36
+  local battW, battH = t.battW, t.battH
+  local totalBattH = battH + t.terminalH + 1
+  local battX = W - t.x - battW
+  local battY = centerY - totalBattH / 2 + t.terminalH + 1
+  local sigX = battX - t.battGap - t.signalW
   -- LVGL controls receive touch directly. refresh(event, touchState) is kept
   -- as a compatibility fallback, but useLvgl widgets may have their touch
   -- consumed by LVGL before refresh sees it.
   if type(lvgl.button) == "function" then
     pcall(lvgl.button, {
-      x=sigX - 12, y=y - 8, w=56, h=h + 16, text="",
+      x=sigX - 12, y=0, w=t.signalW + 20, h=t.tapY2, text="",
       color=C_BG, textColor=C_TEXT, cornerRadius=4,
       press=function()
         if MODULE.openElrs then MODULE.openElrs() end
@@ -2164,22 +2168,22 @@ local function buildTopBar()
     })
   end
   V.signal = {}
-  for i, bh in ipairs(SIG_HEIGHTS) do
-    V.signal[i] = newRect(sigX + (i-1) * 10, centerY + 10 - bh, 6, bh,
-                          C_LINE, true, 0, 0)
+  for i, bh in ipairs(t.signalHeights) do
+    V.signal[i] = newRect(sigX + (i-1) * t.signalStep, centerY + 10 - bh,
+                          t.signalBarW, bh, C_LINE, true, 0, 0)
   end
   V.txBody = newPanel(battX, battY, battW, battH, C_TILE, C_DIM, 3)
-  newRect(battX + (battW - terminalW) / 2, battY - terminalH - 1,
-          terminalW, terminalH, C_DIM, true, 1, 0)
+  newRect(battX + (battW - t.terminalW) / 2, battY - t.terminalH - 1,
+          t.terminalW, t.terminalH, C_DIM, true, 1, 0)
   V.txFill = newRect(battX + 2, battY + battH - 3,
                      battW - 4, 1, C_GREEN, true, 2, 0)
-  lvgl.hline({ x=0, y=y + h + 2, w=W, h=1, color=C_LINE })
+  lvgl.hline({ x=0, y=t.lineY, w=W, h=1, color=C_LINE })
   V.txBodyW, V.txBodyH, V.txBodyY = battW, battH, battY
 end
 
 local function buildModelPanel()
   local p = L.pic
-  local footerH = 28
+  local footerH = p.footerH
   local imgH = p.h - footerH
   newPanel(p.x, p.y, p.w, p.h, C_TILE, C_LINE, p.r)
   local inset = p.r - 3
@@ -2190,46 +2194,48 @@ local function buildModelPanel()
     visible=function() return resolveModelImagePath() ~= nil end,
   })
   V.noImage = lvgl.label({
-    x=p.x, y=p.y + imgH / 2 - 8, w=p.w, h=0,
+    x=p.x, y=p.y + imgH / 2 - p.emptyUp, w=p.w, h=0,
     text="no model image", font=SMLSIZE, color=C_DIM, align=CENTERED,
     visible=function() return resolveModelImagePath() == nil end,
   })
   lvgl.hline({ x=p.x + 8, y=p.y + imgH, w=p.w - 16, h=1, color=C_LINE })
-  V.flightCount = newLabel(p.x, p.y + p.h - footerH + 5, p.w, "",
+  V.flightCount = newLabel(p.x, p.y + p.h - footerH + p.footerTextY, p.w, "",
                            SMLSIZE, C_TEXT, CENTERED)
 end
 
 local function buildGovernor()
   local g = L.gov
   V.govPanel = newPanel(g.x, g.y, g.w, g.h, C_TILE, C_LINE, g.r)
-  newLabel(g.x, g.y + 14, g.w, "GOVERNOR", SMLSIZE + BOLD, C_ACCENT, CENTERED)
-  V.govState = newLabel(g.x, g.y + 50, g.w, "", MIDSIZE + BOLD, C_TEXT, CENTERED)
+  newLabel(g.x, g.y + g.titleY, g.w, "GOVERNOR", g.titleFont, C_ACCENT, CENTERED)
+  V.govState = newLabel(g.x, g.y + g.stateY, g.w, "", g.stateFont, C_TEXT, CENTERED)
 end
 
 local function buildHero()
   local hb = L.hero
   newPanel(hb.x, hb.y, hb.w, hb.h, C_TILE, C_LINE, hb.r)
-  newLabel(hb.x + 14, hb.y + 3, 285, "HEADSPEED RPM",
-           SMLSIZE + BOLD, C_DIM)
-  V.rpm = newLabel(hb.x + 14, hb.y + 42, 230, "", DBLSIZE + BOLD, C_TEXT)
-  local rx = hb.x + hb.w - 14
-  local lx = rx - 170
-  local ry, step = hb.y + 25, 30
-  local labelW = 70
-  newLabel(lx, ry, labelW, "max", SMLSIZE + BOLD, C_DIM)
-  V.rpmMax = newLabel(lx + labelW, ry, 100, "", SMLSIZE + BOLD, C_YELLOW, RIGHT)
-  newLabel(lx, ry + step * 2, labelW, "tail", SMLSIZE + BOLD, C_DIM)
-  V.tailRpm = newLabel(lx + labelW, ry + step * 2, 100, "",
-                       SMLSIZE + BOLD, C_TEXT, RIGHT)
+  newLabel(hb.x + hb.titleX, hb.y + hb.titleY, hb.titleW, "HEADSPEED RPM",
+           hb.titleFont, C_DIM)
+  V.rpm = newLabel(hb.x + hb.rpmX, hb.y + hb.rpmY, hb.rpmW, "", hb.rpmFont, C_TEXT)
+  local lx = hb.x + hb.w - hb.statsPad - hb.statsW
+  local vx, valueW = lx + hb.statsLabelW, hb.statsW - hb.statsLabelW
+  local maxY, tailY = hb.y + hb.statsY, hb.y + hb.statsY + hb.statsStep
+  -- Labels may use a smaller font than the values; labelDrop aligns them.
+  local drop = hb.statsLabelDrop or 0
+  newLabel(lx, maxY + drop, hb.statsLabelW, "max", hb.statsLabelFont, C_DIM)
+  V.rpmMax = newLabel(vx, maxY, valueW, "", hb.statsFont, C_YELLOW, RIGHT)
+  newLabel(lx, tailY + drop, hb.statsLabelW, "tail", hb.statsLabelFont, C_DIM)
+  V.tailRpm = newLabel(vx, tailY, valueW, "", hb.statsFont, C_TEXT, RIGHT)
 end
 
 local function buildTile(x, y, w, h, label, unit)
-  newLabel(x + 10, y + 10, w - 20, label, SMLSIZE, C_DIM)
-  local unitLabel = newLabel(x + w - 45, y + 10, 35, unit, SMLSIZE, C_DIM, RIGHT)
+  local t = L.tiles
+  local innerW = w - t.pad * 2
+  newLabel(x + t.pad, y + t.labelY, innerW, label, SMLSIZE, C_DIM)
   return {
-    unit = unitLabel,
-    value = newLabel(x + 10, y + 54, w - 20, "", MIDSIZE + BOLD, C_TEXT),
-    footer = newLabel(x + 10, y + h - 22, w - 20, "", SMLSIZE, C_DIM),
+    unit = newLabel(x + w - t.pad - t.unitW, y + t.labelY, t.unitW, unit,
+                    SMLSIZE, C_DIM, RIGHT),
+    value = newLabel(x + t.pad, y + t.valueY, innerW, "", t.valueFont, C_TEXT),
+    footer = newLabel(x + t.pad, y + h - t.footerUp, innerW, "", SMLSIZE, C_DIM),
   }
 end
 local function buildTiles()
@@ -2241,7 +2247,7 @@ local function buildTiles()
   newPanel(t.x, t.y, t.w, t.h, C_TILE, C_LINE, t.r)
   for i = 1, n - 1 do
     local dx = t.x + (w + t.gap) * i - math.floor(t.gap / 2)
-    lvgl.vline({ x=dx, y=t.y + 8, w=1, h=t.h - 16, color=C_LINE })
+    lvgl.vline({ x=dx, y=t.y + t.dividerPad, w=1, h=t.h - t.dividerPad * 2, color=C_LINE })
   end
   if nitro then
     V.tiles = {}
@@ -2263,26 +2269,27 @@ end
 local function buildBottom()
   local b = L.bot
   local x, y, w = b.x, b.y, b.w
-  local barY, barH = y + 26, 44
+  local barY, barH = y + b.barY, b.barH
+  local footY = barY + barH + b.footY
   V.bottom = {
     x=x, y=y, w=w, barY=barY, barH=barH,
-    header=newLabel(x, y + 2, w, "", SMLSIZE, C_DIM),
+    header=newLabel(x, y + b.headerY, w, "", SMLSIZE, C_DIM),
     panel=newPanel(x, barY, w, barH, C_TILE, C_LINE, 5),
     fill=newRect(x + 2, barY + 2, 1, barH - 4, C_GREEN, true, 3, 0),
-    center=newLabel(x, barY + 2, w, "", SMLSIZE + BOLD, C_BLACK, CENTERED),
+    center=newLabel(x, barY + b.percentY, w, "", b.percentFont, C_BLACK, CENTERED),
   }
   local B = V.bottom
   if OPT.battBarMode == 1 then
     B.mode = "nitro"
     -- Separate label: a setup warning must never hide the live Rx voltage.
-    B.warning = newLabel(x + 150, y + 2, w - 150, "", SMLSIZE, C_RED, RIGHT)
-    B.minimum = newLabel(x, barY + barH + 4, 220, "", SMLSIZE, C_DIM)
-    B.range = newLabel(x + w - 220, barY + barH + 4, 220,
+    B.warning = newLabel(x + b.warningX, y + b.headerY, w - b.warningX, "", SMLSIZE, C_RED, RIGHT)
+    B.minimum = newLabel(x, footY, b.footW, "", SMLSIZE, C_DIM)
+    B.range = newLabel(x + w - b.footW, footY, b.footW,
                        string.format("%.1fV - %.1fV", OPT.rxPackMin, OPT.rxPackMax),
                        SMLSIZE, C_DIM, RIGHT)
   else
     B.mode = "electric"
-    local fy = barY + barH + 4
+    local fy = footY
     B.ticks = {
       newLabel(x,              fy, 60, "0%",   SMLSIZE, C_DIM),
       newLabel(x + w*.25 - 30, fy, 60, "25%",  SMLSIZE, C_DIM, CENTERED),
@@ -2323,8 +2330,9 @@ local function updateBottom()
     setObject(B.fill, { w=math.max(1, fillW), h=B.barH - 4, color=batColor(pct) })
     setVisible(B.fill, hasRx and fillW > 0)
     setLabel(B.center, tostring(math.floor(pct)) .. "%", C_BLACK,
-             B.x + 2, B.barY + 2, math.max(1, fillW), SMLSIZE + BOLD, CENTERED)
-    setVisible(B.center, hasRx and fillW > 40)
+             B.x + 2, B.barY + L.bot.percentY, math.max(1, fillW),
+             L.bot.percentFont, CENTERED)
+    setVisible(B.center, hasRx and fillW > L.bot.percentMinW)
     setLabel(B.minimum, D.minRxVoltage and string.format("min %.2fV", D.minRxVoltage)
                                           or "min --", C_DIM)
     setLabel(B.range,
@@ -2362,8 +2370,8 @@ local function updateBottom()
   setPanel(B.panel, C_TILE, C_LINE)
   if not D.hasBattData then
     setVisible(B.fill, false)
-    setLabel(B.center, "NO DATA", C_RED, B.x, B.barY + 2, B.w,
-             SMLSIZE + BOLD, CENTERED)
+    setLabel(B.center, "NO DATA", C_RED, B.x, B.barY + L.bot.percentY, B.w,
+             L.bot.percentFont, CENTERED)
     setVisible(B.center, true)
     for _, tickLabel in ipairs(B.ticks) do setVisible(tickLabel, false) end
   else
@@ -2373,8 +2381,9 @@ local function updateBottom()
     setObject(B.fill, { w=math.max(1, fillW), h=B.barH - 4, color=batColor(pct) })
     setVisible(B.fill, fillW > 0)
     setLabel(B.center, tostring(math.floor(pct)) .. "%", C_BLACK,
-             B.x + 2, B.barY + 2, math.max(1, fillW), SMLSIZE + BOLD, CENTERED)
-    setVisible(B.center, fillW > 40)
+             B.x + 2, B.barY + L.bot.percentY, math.max(1, fillW),
+             L.bot.percentFont, CENTERED)
+    setVisible(B.center, fillW > L.bot.percentMinW)
     for _, tickLabel in ipairs(B.ticks) do setVisible(tickLabel, true) end
   end
 end
@@ -2412,13 +2421,14 @@ local function updateSharedTopBar()
   if flagsText ~= "" then
     -- Disable flags have visual priority, matching DBK: they replace the arm
     -- state in the same label instead of competing for top-bar space.
-    setLabel(V.armState, flagsText, C_RED)
+    setLabel(V.armState, flagsText, C_RED, nil, L.top.flagsY, nil, L.top.flagsFont)
   elseif D.armValid then
     local armed = arm == 1 or arm == 3
     setLabel(V.armState, armed and "ARMED" or "DISARMED",
-             armed and C_YELLOW or C_RED)
+             armed and C_YELLOW or C_RED, nil, L.top.armY, nil, L.top.armFont)
   else
-    setLabel(V.armState, "NO ARM TELE", C_DIM)
+    setLabel(V.armState, "NO ARM TELE", C_DIM,
+             nil, L.top.armY, nil, L.top.armFont)
   end
 end
 
@@ -2431,7 +2441,13 @@ local function updateUiState()
     flightText = flightText .. " · P" .. tostring(pidProfile)
   end
   local flightSaveError = MODULE.flightService:hasSaveError()
-  if flightSaveError then flightText = flightText .. " · SAVE ERROR" end
+  if flightSaveError then
+    -- A narrow panel drops the PID profile so the error stays on one line.
+    if L.pic.compactError then
+      flightText = fmtFlights(MODULE.flightService:getCount())
+    end
+    flightText = flightText .. " · SAVE ERROR"
+  end
   setLabel(V.flightCount, flightText, flightSaveError and C_RED or C_TEXT)
   local govState = getGovState()
   local govTheme = GOV_COLOR[govState] or GOV_FALLBACK
@@ -2551,8 +2567,7 @@ local function buildElrsUi()
     transparent=OPT.bgTransparent,
     colors={ bg=C_BG, text=C_TEXT, dim=C_DIM, line=C_LINE, tile=C_TILE,
              accent=C_ACCENT, green=C_GREEN, yellow=C_YELLOW, red=C_RED },
-    fonts={ small=SMLSIZE, smallBold=SMLSIZE+BOLD, midBold=MIDSIZE+BOLD,
-            doubleBold=DBLSIZE+BOLD, center=CENTERED, right=RIGHT },
+    fonts=MODULE.fonts, layout=L.elrs,
     buildTopBar=buildTopBar,
   })
   updateSharedTopBar()
@@ -2586,7 +2601,8 @@ local function buildUnsupportedUi()
   MODULE.uiService:reset()
   newRect(0, 0, W, H, C_BG, true, 0, 0)
   newLabel(0, math.floor(H / 2) - 18, W,
-           "StacyDashV4 requires an 800x480 full-screen layout",
+           "StacyDashV4 requires an " .. (L and L.w .. "x" .. L.h or "800x480 or 480x320")
+             .. " full-screen layout",
            MIDSIZE, C_RED, CENTERED)
 end
 
@@ -2604,7 +2620,8 @@ local function refresh(widget, event, touchState)
   if tap and event == tap and touchState then
     local x, y = tonumber(touchState.x), tonumber(touchState.y)
     if x and y then
-      if MODULE.activeView ~= "elrs" and x >= 700 and x <= 766 and y >= 0 and y <= 52 then
+      if MODULE.activeView ~= "elrs" and x >= L.top.tapX1 and x <= L.top.tapX2
+         and y >= 0 and y <= L.top.tapY2 then
         MODULE.openElrs()
       end
     end
@@ -2628,31 +2645,22 @@ end
 local function create(zone, options)
   -- Drop any stale frame cache (e.g. cached model name) before loading flights.
   clearFrameCache()
-  if not L then
-    L = {
-      top  = { x=10, y=8, h=36 },
-      pic  = { x=10,  y=56,  w=280, h=180, r=7 },
-      gov  = { x=10,  y=246, w=280, h=108, r=7 },
-      hero = { x=300, y=56,  w=490, h=140, r=7 },
-      tiles= { x=300, y=206, w=490, h=148, r=7, gap=8 },
-      bot  = { x=10, w=780, h=100, padBot=14, r=7 },
-    }
-    L.bot.y = H - L.bot.padBot - L.bot.h
+  if not L and MODULE.layoutName then
+    L = MODULE.load(MODULE.layoutName)(MODULE.fonts)
   end
   MODULE.flightService:load(true)
   MODULE.elrsService:reset()
   MODULE.activeView = "dashboard"
   applyOptions(options)
   -- Dashboard state is intentionally module-wide. The supported deployment is
-  -- one full-screen instance on an 800x480 color radio.
+  -- one full-screen instance on a radio with a layout of its own.
   local zoneW = tonumber(zone and zone.w) or W
   local zoneH = tonumber(zone and zone.h) or H
   return {
     zone = zone,
     options = options,
     interactiveFullscreen = false,
-    supported = W == SUPPORTED_LCD_W and H == SUPPORTED_LCD_H
-                and zoneW >= 760 and zoneH >= 420,
+    supported = L ~= nil and zoneW >= L.minZoneW and zoneH >= L.minZoneH,
   }
 end
 local function update(widget, options)

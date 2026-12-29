@@ -2,7 +2,7 @@
 
 Dashboard leve e direto para modelos no EdgeTX. O StacyDash reúne, em uma única tela, as informações essenciais de voo e telemetria sem a complexidade de uma interface mais carregada.
 
-O widget foi feito para rádios coloridos com tela **800 × 480** e utiliza a interface LVGL do EdgeTX. Ele oferece perfis específicos para helicópteros elétricos, nitro, modelos OMPHOBBY e drones Betaflight com CRSF/ExpressLRS.
+O widget foi feito para rádios coloridos com tela **800 × 480** (TX16S MK3) e, em fase de testes, **480 × 320** (TX15). Ele utiliza a interface LVGL do EdgeTX. Ele oferece perfis específicos para helicópteros elétricos, nitro, modelos OMPHOBBY e drones Betaflight com CRSF/ExpressLRS.
 
 **Download da versão mais recente:** [GitHub Releases](https://github.com/vhuzalo/StacyDash/releases/latest)
 
@@ -203,7 +203,12 @@ Depois:
 4. Selecione o tipo correto em **Aircraft Type**.
 5. Configure **Motor Switch** com o controle físico usado para ligar/desligar o motor.
 
-O layout exige uma tela 800 × 480 e uma zona praticamente cheia (mínimo de 760 × 420). Em outra resolução, o widget exibe uma mensagem de incompatibilidade.
+O widget escolhe o layout pela tela do rádio e precisa de uma zona praticamente cheia:
+
+- **800 × 480** (TX16S MK3): mínimo de 760 × 420;
+- **480 × 320** (TX15, em fase de testes): mínimo de 460 × 280.
+
+Em outra resolução, o widget exibe uma mensagem de incompatibilidade e não emite alertas.
 
 ### Organização do código
 
@@ -218,6 +223,10 @@ O widget é dividido em módulos carregados uma única vez na inicialização:
 | `ui.lua` | criação, cache e atualização eficiente das primitivas LVGL |
 | `leds.lua` | animações e cores dos LEDs RGB conforme arm e disable flags |
 | `elrs.lua` | sensores, extremos e interface da tela de diagnóstico ExpressLRS |
+| `layout_800x480.lua` | posições e fontes do TX16S MK3 |
+| `layout_480x320.lua` | posições e fontes do TX15 |
+
+Cada rádio carrega somente o próprio layout. O teste `tests/layout_test.lua` compara a tela do TX16S MK3 com uma referência, objeto por objeto, e confere se o TX15 mostra as mesmas informações.
 
 Essa separação reduz a quantidade de variáveis locais no módulo principal — limitada a 200 pelo Lua do EdgeTX — e permite acrescentar funcionalidades sem concentrar toda a implementação em `main.lua`.
 

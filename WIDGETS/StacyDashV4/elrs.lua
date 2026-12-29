@@ -105,39 +105,47 @@ function M.new(config)
 
     if render.buildTopBar then render.buildTopBar() end
 
-    view.heroPanel = ui:panel(10, 56, 250, 298, c.tile, c.line, 7)
-    ui:label(24, 76, 222, "UPLINK LQ", f.smallBold, c.accent, f.center)
-    view.rqly = ui:label(24, 130, 222, "--", f.doubleBold, c.dim, f.center)
-    view.rqlyMin = ui:label(24, 226, 222, "min --", f.small, c.dim, f.center)
-    view.linkState = ui:label(24, 294, 222, "NO DATA", f.smallBold, c.dim, f.center)
+    local layout = render.layout
+    local r, titleFont = layout.radius, layout.titleFont
+    local hero = layout.hero
+    local heroX, heroW = hero.x + hero.pad, hero.w - hero.pad * 2
+    view.heroPanel = ui:panel(hero.x, hero.y, hero.w, hero.h, c.tile, c.line, r)
+    ui:label(heroX, hero.y + hero.titleY, heroW, "UPLINK LQ", titleFont, c.accent, f.center)
+    view.rqly = ui:label(heroX, hero.y + hero.valueY, heroW, "--", f.doubleBold, c.dim, f.center)
+    view.rqlyMin = ui:label(heroX, hero.y + hero.minY, heroW, "min --", f.small, c.dim, f.center)
+    view.linkState = ui:label(heroX, hero.y + hero.stateY, heroW, "NO DATA",
+                              hero.stateFont, c.dim, f.center)
 
-    local function tile(x, y, width, height, label, unit)
-      ui:panel(x, y, width, height, c.tile, c.line, 7)
-      ui:label(x + 10, y + 8, width - 20, label, f.small, c.dim)
-      ui:label(x + width - 54, y + 8, 44, unit or "", f.small, c.dim, f.right)
+    local t = layout.tiles
+    local function tile(column, row, label, unit)
+      local x = t.x + (t.w + t.gap) * (column - 1)
+      local y, height, innerW = t.rows[row][1], t.rows[row][2], t.w - t.pad * 2
+      ui:panel(x, y, t.w, height, c.tile, c.line, r)
+      ui:label(x + t.pad, y + t.labelY, innerW, label, f.small, c.dim)
+      ui:label(x + t.w - t.pad - t.unitW, y + t.labelY, t.unitW, unit, f.small, c.dim, f.right)
       return {
-        value=ui:label(x + 10, y + 36, width - 20, "--", f.smallBold, c.dim, f.center),
-        footer=ui:label(x + 10, y + height - 24, width - 20, "", f.small, c.dim, f.center),
+        value=ui:label(x + t.pad, y + t.valueY, innerW, "--", t.valueFont, c.dim, f.center),
+        footer=ui:label(x + t.pad, y + height - t.footerUp, innerW, "", f.small, c.dim, f.center),
       }
     end
 
-    local x, y, gap, width, height = 270, 56, 8, 168, 91
-    view.rssi1 = tile(x, y, width, height, "1RSS", "dBm")
-    view.rssi2 = tile(x + width + gap, y, width, height, "2RSS", "dBm")
-    view.rsnr = tile(x + (width + gap) * 2, y, width, height, "RSNR", "dB")
-    view.rfmd = tile(x, y + height + gap, width, height, "RF MODE", "index")
-    view.tpwr = tile(x + width + gap, y + height + gap, width, height, "TX POWER", "mW")
-    view.ant = tile(x + (width + gap) * 2, y + height + gap, width, height, "RX ANTENNA", "")
+    view.rssi1 = tile(1, 1, "1RSS", "dBm")
+    view.rssi2 = tile(2, 1, "2RSS", "dBm")
+    view.rsnr = tile(3, 1, "RSNR", "dB")
+    view.rfmd = tile(1, 2, "RF MODE", "index")
+    view.tpwr = tile(2, 2, "TX POWER", "mW")
+    view.ant = tile(3, 2, "RX ANTENNA", "")
+    view.tqly = tile(1, 3, "TQly", "%")
+    view.trss = tile(2, 3, "TRSS", "dBm")
+    view.tsnr = tile(3, 3, "TSNR", "dB")
 
-    y, height = 256, 98
-    view.tqly = tile(x, y, width, height, "TQly", "%")
-    view.trss = tile(x + width + gap, y, width, height, "TRSS", "dBm")
-    view.tsnr = tile(x + (width + gap) * 2, y, width, height, "TSNR", "dB")
-
-    view.footerPanel = ui:panel(10, 366, 780, 96, c.tile, c.line, 7)
-    ui:label(24, 382, 752, "LINK DIAGNOSTICS", f.smallBold, c.accent, f.center)
-    view.summary = ui:label(24, 426, 752, "Waiting for ExpressLRS telemetry",
-                            f.small, c.dim, f.center)
+    local footer = layout.footer
+    local footerX, footerW = footer.x + footer.pad, footer.w - footer.pad * 2
+    view.footerPanel = ui:panel(footer.x, footer.y, footer.w, footer.h, c.tile, c.line, r)
+    ui:label(footerX, footer.y + footer.titleY, footerW, "LINK DIAGNOSTICS",
+             titleFont, c.accent, f.center)
+    view.summary = ui:label(footerX, footer.y + footer.summaryY, footerW,
+                            "Waiting for ExpressLRS telemetry", f.small, c.dim, f.center)
     self:updateUi()
   end
 

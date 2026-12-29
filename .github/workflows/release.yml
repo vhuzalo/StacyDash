@@ -77,6 +77,11 @@ jobs:
 
           NOTES_FILE="release-notes/${GITHUB_REF_NAME}.md"
           ASSETS=("${ASSET_NAME}" "${ASSET_NAME}.sha256")
+          # Tags such as v1.2.0-beta1 must never replace the latest stable release.
+          CREATE_FLAGS=()
+          if [[ "${GITHUB_REF_NAME}" == *-* ]]; then
+            CREATE_FLAGS=(--prerelease --latest=false)
+          fi
 
           if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
             gh release upload "${GITHUB_REF_NAME}" "${ASSETS[@]}" --clobber
@@ -85,10 +90,12 @@ jobs:
             fi
           elif [[ -f "${NOTES_FILE}" ]]; then
             gh release create "${GITHUB_REF_NAME}" "${ASSETS[@]}" \
+              "${CREATE_FLAGS[@]}" \
               --title "StacyDash ${GITHUB_REF_NAME}" \
               --notes-file "${NOTES_FILE}"
           else
             gh release create "${GITHUB_REF_NAME}" "${ASSETS[@]}" \
+              "${CREATE_FLAGS[@]}" \
               --title "StacyDash ${GITHUB_REF_NAME}" \
               --generate-notes
           fi

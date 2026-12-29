@@ -1,5 +1,6 @@
 -- Minimal EdgeTX/LVGL host simulation for the Betaflight telemetry contract.
-LCD_W, LCD_H = 800, 480
+-- Also run for the TX15: lua5.2 -e "LCD_W,LCD_H=480,320" <this file>
+LCD_W, LCD_H = LCD_W or 800, LCD_H or 480
 BOLD, SMLSIZE, MIDSIZE, DBLSIZE = 1, 2, 4, 8
 VALUE, BOOL, CHOICE, STRING, SOURCE = 0, 2, 10, 3, 1
 RIGHT, CENTER, CENTERED = 16, 32, 32
@@ -116,7 +117,7 @@ local dashboard = assert(loadfile("WIDGETS/StacyDashV4/main.lua"))()
 assert(dashboard.options[4][4][4] == "Betaflight", "Betaflight must remain choice 4")
 assert(dashboard.translate("HeliType") == "Aircraft Type")
 
-local widget = dashboard.create({ w = 800, h = 480 }, options(4))
+local widget = dashboard.create({ w = LCD_W, h = LCD_H }, options(4))
 local optionTypes = {}
 for _, option in ipairs(dashboard.options) do optionTypes[option[1]] = option[2] end
 assert(optionTypes.ArmLED == CHOICE and optionTypes.DisarmLED == CHOICE,

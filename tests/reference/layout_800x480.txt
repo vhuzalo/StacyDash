@@ -1,0 +1,1132 @@
+== electric #1
+rectangle shown x=0 y=0 w=800 h=480 color=0 filled=1 rounded=0 thickness=0
+label shown x=10 y=6 w=260 h=0 text=Layout M2 font=1024 align=0 color=16777215
+label shown x=300 y=-1 w=200 h=0 text=12:34 font=1280 align=32 color=16777215
+label shown x=500 y=5 w=200 h=0 text=ARMED font=1024 align=32 color=15774761
+button shown x=708 y=0 w=56 h=52 text= color=0 textColor=16777215 cornerRadius=4
+rectangle shown x=720 y=30 w=6 h=6 color=2278750 filled=1 rounded=0 thickness=0
+rectangle shown x=730 y=26 w=6 h=10 color=2278750 filled=1 rounded=0 thickness=0
+rectangle shown x=740 y=22 w=6 h=14 color=2278750 filled=1 rounded=0 thickness=0
+rectangle shown x=750 y=18 w=6 h=18 color=2278750 filled=1 rounded=0 thickness=0
+rectangle shown x=770 y=14 w=20 h=28 color=855569 filled=1 rounded=3 thickness=1
+rectangle shown x=770 y=14 w=20 h=28 color=8160916 filled=0 rounded=3 thickness=1
+rectangle shown x=775 y=10 w=10 h=3 color=8160916 filled=1 rounded=1 thickness=0
+rectangle shown x=772 y=23 w=16 h=17 color=2278750 filled=1 rounded=2 thickness=0
+hline shown x=0 y=46 w=800 h=1 color=2764083
+rectangle shown x=10 y=56 w=280 h=180 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=10 y=56 w=280 h=180 color=2764083 filled=0 rounded=7 thickness=1
+image shown x=14 y=60 w=272 h=144 fill=false
+label shown x=10 y=124 w=280 h=0 text=no model image font=768 align=32 color=8160916
+hline shown x=18 y=208 w=264 h=1 color=2764083
+label shown x=10 y=213 w=280 h=0 text=0 Flights · P1 font=768 align=32 color=16777215
+rectangle shown x=10 y=246 w=280 h=108 color=797206 filled=1 rounded=7 thickness=1
+rectangle shown x=10 y=246 w=280 h=108 color=1920298 filled=0 rounded=7 thickness=1
+label shown x=10 y=260 w=280 h=0 text=GOVERNOR font=1024 align=32 color=6280124
+label shown x=10 y=296 w=280 h=0 text=ACTIVE font=1280 align=32 color=2278750
+rectangle shown x=300 y=56 w=490 h=140 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=300 y=56 w=490 h=140 color=2764083 filled=0 rounded=7 thickness=1
+label shown x=314 y=59 w=285 h=0 text=HEADSPEED RPM font=1024 align=0 color=8160916
+label shown x=314 y=98 w=230 h=0 text=1850 font=1536 align=0 color=16777215
+label shown x=606 y=81 w=70 h=0 text=max font=1024 align=0 color=8160916
+label shown x=676 y=81 w=100 h=0 text=1850 font=1024 align=16 color=15774761
+label shown x=606 y=141 w=70 h=0 text=tail font=1024 align=0 color=8160916
+label shown x=676 y=141 w=100 h=0 text=8900 font=1024 align=16 color=16777215
+rectangle shown x=300 y=206 w=490 h=148 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=300 y=206 w=490 h=148 color=2764083 filled=0 rounded=7 thickness=1
+vline shown x=420 y=214 w=1 h=132 color=2764083
+vline shown x=544 y=214 w=1 h=132 color=2764083
+vline shown x=668 y=214 w=1 h=132 color=2764083
+label shown x=310 y=216 w=96 h=0 text=AMPS font=768 align=0 color=8160916
+label shown x=371 y=216 w=35 h=0 text=(A) font=768 align=16 color=8160916
+label shown x=310 y=260 w=96 h=0 text=118 font=1280 align=0 color=16777215
+label shown x=310 y=332 w=96 h=0 text=max 118 font=768 align=0 color=15774761
+label shown x=434 y=216 w=96 h=0 text=CELL font=768 align=0 color=8160916
+label shown x=495 y=216 w=35 h=0 text=(V) font=768 align=16 color=8160916
+label shown x=434 y=260 w=96 h=0 text=3.95 font=1280 align=0 color=16777215
+label shown x=434 y=332 w=96 h=0 text=min 3.95 font=768 align=0 color=8160916
+label shown x=558 y=216 w=96 h=0 text=BEC font=768 align=0 color=8160916
+label shown x=619 y=216 w=35 h=0 text=(V) font=768 align=16 color=8160916
+label shown x=558 y=260 w=96 h=0 text=7.9 font=1280 align=0 color=16777215
+label shown x=558 y=332 w=96 h=0 text=min 7.9 font=768 align=0 color=8160916
+label shown x=682 y=216 w=96 h=0 text=ESC T font=768 align=0 color=8160916
+label shown x=743 y=216 w=35 h=0 text=(°C) font=768 align=16 color=8160916
+label shown x=682 y=260 w=96 h=0 text=101 font=1280 align=0 color=16777215
+label shown x=682 y=332 w=96 h=0 text=max 101 font=768 align=0 color=15774761
+label shown x=10 y=368 w=780 h=0 text=BATTERY · P1 · 6S · 23.7V · 1400 mAh used font=768 align=0 color=8160916
+rectangle shown x=10 y=392 w=780 h=44 color=855569 filled=1 rounded=5 thickness=1
+rectangle shown x=10 y=392 w=780 h=44 color=2764083 filled=0 rounded=5 thickness=1
+rectangle shown x=12 y=394 w=485 h=40 color=2278750 filled=1 rounded=3 thickness=0
+label shown x=12 y=394 w=485 h=0 text=62% font=1024 align=32 color=0
+label shown x=10 y=440 w=60 h=0 text=0% font=768 align=0 color=8160916
+label shown x=175 y=440 w=60 h=0 text=25% font=768 align=32 color=8160916
+label shown x=370 y=440 w=60 h=0 text=50% font=768 align=32 color=8160916
+label shown x=565 y=440 w=60 h=0 text=75% font=768 align=32 color=8160916
+label shown x=730 y=440 w=60 h=0 text=100% font=768 align=16 color=8160916
+== electric #2
+rectangle shown x=0 y=0 w=800 h=480 color=0 filled=1 rounded=0 thickness=0
+label shown x=10 y=6 w=260 h=0 text=Layout M2 font=1024 align=0 color=16777215
+label shown x=300 y=-1 w=200 h=0 text=12:34 font=1280 align=32 color=16777215
+label shown x=500 y=5 w=200 h=0 text=ARMED font=1024 align=32 color=15774761
+button shown x=708 y=0 w=56 h=52 text= color=0 textColor=16777215 cornerRadius=4
+rectangle shown x=720 y=30 w=6 h=6 color=2278750 filled=1 rounded=0 thickness=0
+rectangle shown x=730 y=26 w=6 h=10 color=2278750 filled=1 rounded=0 thickness=0
+rectangle shown x=740 y=22 w=6 h=14 color=2278750 filled=1 rounded=0 thickness=0
+rectangle shown x=750 y=18 w=6 h=18 color=2278750 filled=1 rounded=0 thickness=0
+rectangle shown x=770 y=14 w=20 h=28 color=855569 filled=1 rounded=3 thickness=1
+rectangle shown x=770 y=14 w=20 h=28 color=8160916 filled=0 rounded=3 thickness=1
+rectangle shown x=775 y=10 w=10 h=3 color=8160916 filled=1 rounded=1 thickness=0
+rectangle shown x=772 y=23 w=16 h=17 color=2278750 filled=1 rounded=2 thickness=0
+hline shown x=0 y=46 w=800 h=1 color=2764083
+rectangle shown x=10 y=56 w=280 h=180 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=10 y=56 w=280 h=180 color=2764083 filled=0 rounded=7 thickness=1
+image shown x=14 y=60 w=272 h=144 fill=false
+label shown x=10 y=124 w=280 h=0 text=no model image font=768 align=32 color=8160916
+hline shown x=18 y=208 w=264 h=1 color=2764083
+label shown x=10 y=213 w=280 h=0 text=0 Flights · P1 font=768 align=32 color=16777215
+rectangle shown x=10 y=246 w=280 h=108 color=797206 filled=1 rounded=7 thickness=1
+rectangle shown x=10 y=246 w=280 h=108 color=1920298 filled=0 rounded=7 thickness=1
+label shown x=10 y=260 w=280 h=0 text=GOVERNOR font=1024 align=32 color=6280124
+label shown x=10 y=296 w=280 h=0 text=ACTIVE font=1280 align=32 color=2278750
+rectangle shown x=300 y=56 w=490 h=140 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=300 y=56 w=490 h=140 color=2764083 filled=0 rounded=7 thickness=1
+label shown x=314 y=59 w=285 h=0 text=HEADSPEED RPM font=1024 align=0 color=8160916
+label shown x=314 y=98 w=230 h=0 text=1850 font=1536 align=0 color=16777215
+label shown x=606 y=81 w=70 h=0 text=max font=1024 align=0 color=8160916
+label shown x=676 y=81 w=100 h=0 text=1850 font=1024 align=16 color=15774761
+label shown x=606 y=141 w=70 h=0 text=tail font=1024 align=0 color=8160916
+label shown x=676 y=141 w=100 h=0 text=8900 font=1024 align=16 color=16777215
+rectangle shown x=300 y=206 w=490 h=148 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=300 y=206 w=490 h=148 color=2764083 filled=0 rounded=7 thickness=1
+vline shown x=420 y=214 w=1 h=132 color=2764083
+vline shown x=544 y=214 w=1 h=132 color=2764083
+vline shown x=668 y=214 w=1 h=132 color=2764083
+label shown x=310 y=216 w=96 h=0 text=AMPS font=768 align=0 color=8160916
+label shown x=371 y=216 w=35 h=0 text=(A) font=768 align=16 color=8160916
+label shown x=310 y=260 w=96 h=0 text=40 font=1280 align=0 color=16777215
+label shown x=310 y=332 w=96 h=0 text=max 118 font=768 align=0 color=15774761
+label shown x=434 y=216 w=96 h=0 text=CELL font=768 align=0 color=8160916
+label shown x=495 y=216 w=35 h=0 text=(V) font=768 align=16 color=8160916
+label shown x=434 y=260 w=96 h=0 text=3.40 font=1280 align=0 color=15680580
+label shown x=434 y=332 w=96 h=0 text=min 3.40 font=768 align=0 color=8160916
+label shown x=558 y=216 w=96 h=0 text=BEC font=768 align=0 color=8160916
+label shown x=619 y=216 w=35 h=0 text=(V) font=768 align=16 color=8160916
+label shown x=558 y=260 w=96 h=0 text=4.9 font=1280 align=0 color=15774761
+label shown x=558 y=332 w=96 h=0 text=min 4.9 font=768 align=0 color=8160916
+label shown x=682 y=216 w=96 h=0 text=ESC T font=768 align=0 color=8160916
+label shown x=743 y=216 w=35 h=0 text=(°C) font=768 align=16 color=8160916
+label shown x=682 y=260 w=96 h=0 text=0 font=1280 align=0 color=16777215
+label shown x=682 y=332 w=96 h=0 text=max 101 font=768 align=0 color=15774761
+label shown x=10 y=368 w=780 h=0 text=BATTERY · P1 · 6S · 23.7V · 1400 mAh used font=768 align=0 color=8160916
+rectangle shown x=10 y=392 w=780 h=44 color=855569 filled=1 rounded=5 thickness=1
+rectangle shown x=10 y=392 w=780 h=44 color=2764083 filled=0 rounded=5 thickness=1
+rectangle shown x=12 y=394 w=485 h=40 color=2278750 filled=1 rounded=3 thickness=0
+label shown x=12 y=394 w=485 h=0 text=62% font=1024 align=32 color=0
+label shown x=10 y=440 w=60 h=0 text=0% font=768 align=0 color=8160916
+label shown x=175 y=440 w=60 h=0 text=25% font=768 align=32 color=8160916
+label shown x=370 y=440 w=60 h=0 text=50% font=768 align=32 color=8160916
+label shown x=565 y=440 w=60 h=0 text=75% font=768 align=32 color=8160916
+label shown x=730 y=440 w=60 h=0 text=100% font=768 align=16 color=8160916
+== nitro #1
+rectangle shown x=0 y=0 w=800 h=480 color=0 filled=1 rounded=0 thickness=0
+label shown x=10 y=6 w=260 h=0 text=Layout M2 font=1024 align=0 color=16777215
+label shown x=300 y=-1 w=200 h=0 text=12:34 font=1280 align=32 color=16777215
+label shown x=500 y=5 w=200 h=0 text=ARMED font=1024 align=32 color=15774761
+button shown x=708 y=0 w=56 h=52 text= color=0 textColor=16777215 cornerRadius=4
+rectangle shown x=720 y=30 w=6 h=6 color=2278750 filled=1 rounded=0 thickness=0
+rectangle shown x=730 y=26 w=6 h=10 color=2278750 filled=1 rounded=0 thickness=0
+rectangle shown x=740 y=22 w=6 h=14 color=2278750 filled=1 rounded=0 thickness=0
+rectangle shown x=750 y=18 w=6 h=18 color=2278750 filled=1 rounded=0 thickness=0
+rectangle shown x=770 y=14 w=20 h=28 color=855569 filled=1 rounded=3 thickness=1
+rectangle shown x=770 y=14 w=20 h=28 color=8160916 filled=0 rounded=3 thickness=1
+rectangle shown x=775 y=10 w=10 h=3 color=8160916 filled=1 rounded=1 thickness=0
+rectangle shown x=772 y=23 w=16 h=17 color=2278750 filled=1 rounded=2 thickness=0
+hline shown x=0 y=46 w=800 h=1 color=2764083
+rectangle shown x=10 y=56 w=280 h=180 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=10 y=56 w=280 h=180 color=2764083 filled=0 rounded=7 thickness=1
+image shown x=14 y=60 w=272 h=144 fill=false
+label shown x=10 y=124 w=280 h=0 text=no model image font=768 align=32 color=8160916
+hline shown x=18 y=208 w=264 h=1 color=2764083
+label shown x=10 y=213 w=280 h=0 text=0 Flights · P1 font=768 align=32 color=16777215
+rectangle shown x=10 y=246 w=280 h=108 color=797206 filled=1 rounded=7 thickness=1
+rectangle shown x=10 y=246 w=280 h=108 color=1920298 filled=0 rounded=7 thickness=1
+label shown x=10 y=260 w=280 h=0 text=GOVERNOR font=1024 align=32 color=6280124
+label shown x=10 y=296 w=280 h=0 text=ACTIVE font=1280 align=32 color=2278750
+rectangle shown x=300 y=56 w=490 h=140 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=300 y=56 w=490 h=140 color=2764083 filled=0 rounded=7 thickness=1
+label shown x=314 y=59 w=285 h=0 text=HEADSPEED RPM font=1024 align=0 color=8160916
+label shown x=314 y=98 w=230 h=0 text=1850 font=1536 align=0 color=16777215
+label shown x=606 y=81 w=70 h=0 text=max font=1024 align=0 color=8160916
+label shown x=676 y=81 w=100 h=0 text=1850 font=1024 align=16 color=15774761
+label shown x=606 y=141 w=70 h=0 text=tail font=1024 align=0 color=8160916
+label shown x=676 y=141 w=100 h=0 text=8900 font=1024 align=16 color=16777215
+rectangle shown x=300 y=206 w=490 h=148 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=300 y=206 w=490 h=148 color=2764083 filled=0 rounded=7 thickness=1
+vline shown x=545 y=214 w=1 h=132 color=2764083
+label shown x=310 y=216 w=221 h=0 text=Temp 1 font=768 align=0 color=8160916
+label shown x=496 y=216 w=35 h=0 text=(°C) font=768 align=16 color=8160916
+label shown x=310 y=260 w=221 h=0 text=101 font=1280 align=0 color=16777215
+label shown x=310 y=332 w=221 h=0 text=max 101 font=768 align=0 color=15774761
+label shown x=559 y=216 w=221 h=0 text=Temp 2 font=768 align=0 color=8160916
+label shown x=745 y=216 w=35 h=0 text=(°C) font=768 align=16 color=8160916
+label shown x=559 y=260 w=221 h=0 text=48 font=1280 align=0 color=16777215
+label shown x=559 y=332 w=221 h=0 text=max 48 font=768 align=0 color=15774761
+label shown x=10 y=368 w=780 h=0 text=Receiver Battery · 7.90V · 3.95V/cell font=768 align=0 color=8160916
+rectangle shown x=10 y=392 w=780 h=44 color=855569 filled=1 rounded=5 thickness=1
+rectangle shown x=10 y=392 w=780 h=44 color=2764083 filled=0 rounded=5 thickness=1
+rectangle shown x=12 y=394 w=560 h=40 color=2278750 filled=1 rounded=3 thickness=0
+label shown x=12 y=394 w=560 h=0 text=72% font=1024 align=32 color=0
+label shown x=160 y=368 w=630 h=0 text= font=768 align=16 color=15680580
+label shown x=10 y=440 w=220 h=0 text=min 7.90V font=768 align=0 color=8160916
+label shown x=570 y=440 w=220 h=0 text=6.6V - 8.4V font=768 align=16 color=8160916
+== nitro #2
+rectangle shown x=0 y=0 w=800 h=480 color=0 filled=1 rounded=0 thickness=0
+label shown x=10 y=6 w=260 h=0 text=Layout M2 font=1024 align=0 color=16777215
+label shown x=300 y=-1 w=200 h=0 text=12:34 font=1280 align=32 color=16777215
+label shown x=500 y=5 w=200 h=0 text=ARMED font=1024 align=32 color=15774761
+button shown x=708 y=0 w=56 h=52 text= color=0 textColor=16777215 cornerRadius=4
+rectangle shown x=720 y=30 w=6 h=6 color=2278750 filled=1 rounded=0 thickness=0
+rectangle shown x=730 y=26 w=6 h=10 color=2278750 filled=1 rounded=0 thickness=0
+rectangle shown x=740 y=22 w=6 h=14 color=2278750 filled=1 rounded=0 thickness=0
+rectangle shown x=750 y=18 w=6 h=18 color=2278750 filled=1 rounded=0 thickness=0
+rectangle shown x=770 y=14 w=20 h=28 color=855569 filled=1 rounded=3 thickness=1
+rectangle shown x=770 y=14 w=20 h=28 color=8160916 filled=0 rounded=3 thickness=1
+rectangle shown x=775 y=10 w=10 h=3 color=8160916 filled=1 rounded=1 thickness=0
+rectangle shown x=772 y=23 w=16 h=17 color=2278750 filled=1 rounded=2 thickness=0
+hline shown x=0 y=46 w=800 h=1 color=2764083
+rectangle shown x=10 y=56 w=280 h=180 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=10 y=56 w=280 h=180 color=2764083 filled=0 rounded=7 thickness=1
+image shown x=14 y=60 w=272 h=144 fill=false
+label shown x=10 y=124 w=280 h=0 text=no model image font=768 align=32 color=8160916
+hline shown x=18 y=208 w=264 h=1 color=2764083
+label shown x=10 y=213 w=280 h=0 text=0 Flights · P1 font=768 align=32 color=16777215
+rectangle shown x=10 y=246 w=280 h=108 color=797206 filled=1 rounded=7 thickness=1
+rectangle shown x=10 y=246 w=280 h=108 color=1920298 filled=0 rounded=7 thickness=1
+label shown x=10 y=260 w=280 h=0 text=GOVERNOR font=1024 align=32 color=6280124
+label shown x=10 y=296 w=280 h=0 text=ACTIVE font=1280 align=32 color=2278750
+rectangle shown x=300 y=56 w=490 h=140 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=300 y=56 w=490 h=140 color=2764083 filled=0 rounded=7 thickness=1
+label shown x=314 y=59 w=285 h=0 text=HEADSPEED RPM font=1024 align=0 color=8160916
+label shown x=314 y=98 w=230 h=0 text=1850 font=1536 align=0 color=16777215
+label shown x=606 y=81 w=70 h=0 text=max font=1024 align=0 color=8160916
+label shown x=676 y=81 w=100 h=0 text=1850 font=1024 align=16 color=15774761
+label shown x=606 y=141 w=70 h=0 text=tail font=1024 align=0 color=8160916
+label shown x=676 y=141 w=100 h=0 text=8900 font=1024 align=16 color=16777215
+rectangle shown x=300 y=206 w=490 h=148 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=300 y=206 w=490 h=148 color=2764083 filled=0 rounded=7 thickness=1
+vline shown x=545 y=214 w=1 h=132 color=2764083
+label shown x=310 y=216 w=221 h=0 text=Temp 1 font=768 align=0 color=8160916
+label shown x=496 y=216 w=35 h=0 text=(°C) font=768 align=16 color=8160916
+label shown x=310 y=260 w=221 h=0 text=-- font=1280 align=32 color=8160916
+label shown x=310 y=332 w=221 h=0 text= font=768 align=0 color=8160916
+label shown x=559 y=216 w=221 h=0 text=Temp 2 font=768 align=0 color=8160916
+label shown x=745 y=216 w=35 h=0 text=(°C) font=768 align=16 color=8160916
+label shown x=559 y=260 w=221 h=0 text=48 font=1280 align=0 color=16777215
+label shown x=559 y=332 w=221 h=0 text=max 48 font=768 align=0 color=15774761
+label shown x=10 y=368 w=780 h=0 text=Receiver Battery · 7.10V · 3.55V/cell font=768 align=0 color=8160916
+rectangle shown x=10 y=392 w=780 h=44 color=855569 filled=1 rounded=5 thickness=1
+rectangle shown x=10 y=392 w=780 h=44 color=2764083 filled=0 rounded=5 thickness=1
+rectangle shown x=12 y=394 w=215 h=40 color=15774761 filled=1 rounded=3 thickness=0
+label shown x=12 y=394 w=215 h=0 text=27% font=1024 align=32 color=0
+label shown x=160 y=368 w=630 h=0 text= font=768 align=16 color=15680580
+label shown x=10 y=440 w=220 h=0 text=min 7.10V font=768 align=0 color=8160916
+label shown x=570 y=440 w=220 h=0 text=6.6V - 8.4V font=768 align=16 color=8160916
+== omphobby #1
+rectangle shown x=0 y=0 w=800 h=480 color=0 filled=1 rounded=0 thickness=0
+label shown x=10 y=6 w=260 h=0 text=Layout M2 font=1024 align=0 color=16777215
+label shown x=300 y=-1 w=200 h=0 text=12:34 font=1280 align=32 color=16777215
+label shown x=500 y=5 w=200 h=0 text=NO ARM TELE font=1024 align=32 color=8160916
+button shown x=708 y=0 w=56 h=52 text= color=0 textColor=16777215 cornerRadius=4
+rectangle shown x=720 y=30 w=6 h=6 color=2278750 filled=1 rounded=0 thickness=0
+rectangle shown x=730 y=26 w=6 h=10 color=2278750 filled=1 rounded=0 thickness=0
+rectangle shown x=740 y=22 w=6 h=14 color=2278750 filled=1 rounded=0 thickness=0
+rectangle shown x=750 y=18 w=6 h=18 color=2278750 filled=1 rounded=0 thickness=0
+rectangle shown x=770 y=14 w=20 h=28 color=855569 filled=1 rounded=3 thickness=1
+rectangle shown x=770 y=14 w=20 h=28 color=8160916 filled=0 rounded=3 thickness=1
+rectangle shown x=775 y=10 w=10 h=3 color=8160916 filled=1 rounded=1 thickness=0
+rectangle shown x=772 y=23 w=16 h=17 color=2278750 filled=1 rounded=2 thickness=0
+hline shown x=0 y=46 w=800 h=1 color=2764083
+rectangle shown x=10 y=56 w=280 h=180 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=10 y=56 w=280 h=180 color=2764083 filled=0 rounded=7 thickness=1
+image shown x=14 y=60 w=272 h=144 fill=false
+label shown x=10 y=124 w=280 h=0 text=no model image font=768 align=32 color=8160916
+hline shown x=18 y=208 w=264 h=1 color=2764083
+label shown x=10 y=213 w=280 h=0 text=0 Flights font=768 align=32 color=16777215
+rectangle shown x=10 y=246 w=280 h=108 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=10 y=246 w=280 h=108 color=2764083 filled=0 rounded=7 thickness=1
+label shown x=10 y=260 w=280 h=0 text=GOVERNOR font=1024 align=32 color=6280124
+label shown x=10 y=296 w=280 h=0 text=-- font=1280 align=32 color=8160916
+rectangle shown x=300 y=56 w=490 h=140 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=300 y=56 w=490 h=140 color=2764083 filled=0 rounded=7 thickness=1
+label shown x=314 y=59 w=285 h=0 text=HEADSPEED RPM font=1024 align=0 color=8160916
+label shown x=314 y=98 w=230 h=0 text=1850 font=1536 align=0 color=16777215
+label shown x=606 y=81 w=70 h=0 text=max font=1024 align=0 color=8160916
+label shown x=676 y=81 w=100 h=0 text=1850 font=1024 align=16 color=15774761
+label shown x=606 y=141 w=70 h=0 text=tail font=1024 align=0 color=8160916
+label shown x=676 y=141 w=100 h=0 text=-- font=1024 align=16 color=8160916
+rectangle shown x=300 y=206 w=490 h=148 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=300 y=206 w=490 h=148 color=2764083 filled=0 rounded=7 thickness=1
+vline shown x=420 y=214 w=1 h=132 color=2764083
+vline shown x=544 y=214 w=1 h=132 color=2764083
+vline shown x=668 y=214 w=1 h=132 color=2764083
+label shown x=310 y=216 w=96 h=0 text=AMPS font=768 align=0 color=8160916
+label shown x=371 y=216 w=35 h=0 text=(A) font=768 align=16 color=8160916
+label shown x=310 y=260 w=96 h=0 text=118 font=1280 align=0 color=16777215
+label shown x=310 y=332 w=96 h=0 text=max 118 font=768 align=0 color=15774761
+label shown x=434 y=216 w=96 h=0 text=CELL font=768 align=0 color=8160916
+label shown x=495 y=216 w=35 h=0 text=(V) font=768 align=16 color=8160916
+label shown x=434 y=260 w=96 h=0 text=-- font=1280 align=32 color=8160916
+label shown x=434 y=332 w=96 h=0 text=min -- font=768 align=0 color=8160916
+label shown x=558 y=216 w=96 h=0 text=BEC font=768 align=0 color=8160916
+label shown x=619 y=216 w=35 h=0 text=(V) font=768 align=16 color=8160916
+label shown x=558 y=260 w=96 h=0 text=-- font=1280 align=32 color=8160916
+label shown x=558 y=332 w=96 h=0 text= font=768 align=0 color=8160916
+label shown x=682 y=216 w=96 h=0 text=ESC T font=768 align=0 color=8160916
+label shown x=743 y=216 w=35 h=0 text=(°C) font=768 align=16 color=8160916
+label shown x=682 y=260 w=96 h=0 text=61 font=1280 align=0 color=16777215
+label shown x=682 y=332 w=96 h=0 text=max 61 font=768 align=0 color=15774761
+label shown x=10 y=368 w=780 h=0 text=BATTERY · no data font=768 align=0 color=8160916
+rectangle shown x=10 y=392 w=780 h=44 color=855569 filled=1 rounded=5 thickness=1
+rectangle shown x=10 y=392 w=780 h=44 color=2764083 filled=0 rounded=5 thickness=1
+rectangle hidden x=12 y=394 w=1 h=40 color=2278750 filled=1 rounded=3 thickness=0
+label shown x=10 y=394 w=780 h=0 text=NO DATA font=1024 align=32 color=15680580
+label hidden x=10 y=440 w=60 h=0 text=0% font=768 align=0 color=8160916
+label hidden x=175 y=440 w=60 h=0 text=25% font=768 align=32 color=8160916
+label hidden x=370 y=440 w=60 h=0 text=50% font=768 align=32 color=8160916
+label hidden x=565 y=440 w=60 h=0 text=75% font=768 align=32 color=8160916
+label hidden x=730 y=440 w=60 h=0 text=100% font=768 align=16 color=8160916
+== omphobby #2
+rectangle shown x=0 y=0 w=800 h=480 color=0 filled=1 rounded=0 thickness=0
+label shown x=10 y=6 w=260 h=0 text=Layout M2 font=1024 align=0 color=16777215
+label shown x=300 y=-1 w=200 h=0 text=12:34 font=1280 align=32 color=16777215
+label shown x=500 y=5 w=200 h=0 text=NO ARM TELE font=1024 align=32 color=8160916
+button shown x=708 y=0 w=56 h=52 text= color=0 textColor=16777215 cornerRadius=4
+rectangle shown x=720 y=30 w=6 h=6 color=2278750 filled=1 rounded=0 thickness=0
+rectangle shown x=730 y=26 w=6 h=10 color=2278750 filled=1 rounded=0 thickness=0
+rectangle shown x=740 y=22 w=6 h=14 color=2278750 filled=1 rounded=0 thickness=0
+rectangle shown x=750 y=18 w=6 h=18 color=2278750 filled=1 rounded=0 thickness=0
+rectangle shown x=770 y=14 w=20 h=28 color=855569 filled=1 rounded=3 thickness=1
+rectangle shown x=770 y=14 w=20 h=28 color=8160916 filled=0 rounded=3 thickness=1
+rectangle shown x=775 y=10 w=10 h=3 color=8160916 filled=1 rounded=1 thickness=0
+rectangle shown x=772 y=23 w=16 h=17 color=2278750 filled=1 rounded=2 thickness=0
+hline shown x=0 y=46 w=800 h=1 color=2764083
+rectangle shown x=10 y=56 w=280 h=180 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=10 y=56 w=280 h=180 color=2764083 filled=0 rounded=7 thickness=1
+image shown x=14 y=60 w=272 h=144 fill=false
+label shown x=10 y=124 w=280 h=0 text=no model image font=768 align=32 color=8160916
+hline shown x=18 y=208 w=264 h=1 color=2764083
+label shown x=10 y=213 w=280 h=0 text=0 Flights font=768 align=32 color=16777215
+rectangle shown x=10 y=246 w=280 h=108 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=10 y=246 w=280 h=108 color=2764083 filled=0 rounded=7 thickness=1
+label shown x=10 y=260 w=280 h=0 text=GOVERNOR font=1024 align=32 color=6280124
+label shown x=10 y=296 w=280 h=0 text=-- font=1280 align=32 color=8160916
+rectangle shown x=300 y=56 w=490 h=140 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=300 y=56 w=490 h=140 color=2764083 filled=0 rounded=7 thickness=1
+label shown x=314 y=59 w=285 h=0 text=HEADSPEED RPM font=1024 align=0 color=8160916
+label shown x=314 y=98 w=230 h=0 text=1850 font=1536 align=0 color=16777215
+label shown x=606 y=81 w=70 h=0 text=max font=1024 align=0 color=8160916
+label shown x=676 y=81 w=100 h=0 text=1850 font=1024 align=16 color=15774761
+label shown x=606 y=141 w=70 h=0 text=tail font=1024 align=0 color=8160916
+label shown x=676 y=141 w=100 h=0 text=-- font=1024 align=16 color=8160916
+rectangle shown x=300 y=206 w=490 h=148 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=300 y=206 w=490 h=148 color=2764083 filled=0 rounded=7 thickness=1
+vline shown x=420 y=214 w=1 h=132 color=2764083
+vline shown x=544 y=214 w=1 h=132 color=2764083
+vline shown x=668 y=214 w=1 h=132 color=2764083
+label shown x=310 y=216 w=96 h=0 text=AMPS font=768 align=0 color=8160916
+label shown x=371 y=216 w=35 h=0 text=(A) font=768 align=16 color=8160916
+label shown x=310 y=260 w=96 h=0 text=40 font=1280 align=0 color=16777215
+label shown x=310 y=332 w=96 h=0 text=max 118 font=768 align=0 color=15774761
+label shown x=434 y=216 w=96 h=0 text=CELL font=768 align=0 color=8160916
+label shown x=495 y=216 w=35 h=0 text=(V) font=768 align=16 color=8160916
+label shown x=434 y=260 w=96 h=0 text=-- font=1280 align=32 color=8160916
+label shown x=434 y=332 w=96 h=0 text=min -- font=768 align=0 color=8160916
+label shown x=558 y=216 w=96 h=0 text=BEC font=768 align=0 color=8160916
+label shown x=619 y=216 w=35 h=0 text=(V) font=768 align=16 color=8160916
+label shown x=558 y=260 w=96 h=0 text=-- font=1280 align=32 color=8160916
+label shown x=558 y=332 w=96 h=0 text= font=768 align=0 color=8160916
+label shown x=682 y=216 w=96 h=0 text=ESC T font=768 align=0 color=8160916
+label shown x=743 y=216 w=35 h=0 text=(°C) font=768 align=16 color=8160916
+label shown x=682 y=260 w=96 h=0 text=61 font=1280 align=0 color=16777215
+label shown x=682 y=332 w=96 h=0 text=max 61 font=768 align=0 color=15774761
+label shown x=10 y=368 w=780 h=0 text=BATTERY · no data font=768 align=0 color=8160916
+rectangle shown x=10 y=392 w=780 h=44 color=855569 filled=1 rounded=5 thickness=1
+rectangle shown x=10 y=392 w=780 h=44 color=2764083 filled=0 rounded=5 thickness=1
+rectangle hidden x=12 y=394 w=1 h=40 color=2278750 filled=1 rounded=3 thickness=0
+label shown x=10 y=394 w=780 h=0 text=NO DATA font=1024 align=32 color=15680580
+label hidden x=10 y=440 w=60 h=0 text=0% font=768 align=0 color=8160916
+label hidden x=175 y=440 w=60 h=0 text=25% font=768 align=32 color=8160916
+label hidden x=370 y=440 w=60 h=0 text=50% font=768 align=32 color=8160916
+label hidden x=565 y=440 w=60 h=0 text=75% font=768 align=32 color=8160916
+label hidden x=730 y=440 w=60 h=0 text=100% font=768 align=16 color=8160916
+== betaflight #1
+rectangle shown x=0 y=0 w=800 h=480 color=0 filled=1 rounded=0 thickness=0
+label shown x=10 y=6 w=260 h=0 text=Layout M2 font=1024 align=0 color=16777215
+label shown x=300 y=-1 w=200 h=0 text=12:34 font=1280 align=32 color=16777215
+label shown x=500 y=5 w=200 h=0 text=NO ARM TELE font=1024 align=32 color=8160916
+button shown x=708 y=0 w=56 h=52 text= color=0 textColor=16777215 cornerRadius=4
+rectangle shown x=720 y=30 w=6 h=6 color=2278750 filled=1 rounded=0 thickness=0
+rectangle shown x=730 y=26 w=6 h=10 color=2278750 filled=1 rounded=0 thickness=0
+rectangle shown x=740 y=22 w=6 h=14 color=2278750 filled=1 rounded=0 thickness=0
+rectangle shown x=750 y=18 w=6 h=18 color=2278750 filled=1 rounded=0 thickness=0
+rectangle shown x=770 y=14 w=20 h=28 color=855569 filled=1 rounded=3 thickness=1
+rectangle shown x=770 y=14 w=20 h=28 color=8160916 filled=0 rounded=3 thickness=1
+rectangle shown x=775 y=10 w=10 h=3 color=8160916 filled=1 rounded=1 thickness=0
+rectangle shown x=772 y=23 w=16 h=17 color=2278750 filled=1 rounded=2 thickness=0
+hline shown x=0 y=46 w=800 h=1 color=2764083
+rectangle shown x=10 y=56 w=280 h=180 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=10 y=56 w=280 h=180 color=2764083 filled=0 rounded=7 thickness=1
+image shown x=14 y=60 w=272 h=144 fill=false
+label shown x=10 y=124 w=280 h=0 text=no model image font=768 align=32 color=8160916
+hline shown x=18 y=208 w=264 h=1 color=2764083
+label shown x=10 y=213 w=280 h=0 text=0 Flights font=768 align=32 color=16777215
+rectangle shown x=10 y=246 w=280 h=108 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=10 y=246 w=280 h=108 color=2764083 filled=0 rounded=7 thickness=1
+label shown x=10 y=260 w=280 h=0 text=GOVERNOR font=1024 align=32 color=6280124
+label shown x=10 y=296 w=280 h=0 text=-- font=1280 align=32 color=8160916
+rectangle shown x=300 y=56 w=490 h=140 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=300 y=56 w=490 h=140 color=2764083 filled=0 rounded=7 thickness=1
+label shown x=314 y=59 w=285 h=0 text=HEADSPEED RPM font=1024 align=0 color=8160916
+label shown x=314 y=98 w=230 h=0 text=-- font=1536 align=0 color=8160916
+label shown x=606 y=81 w=70 h=0 text=max font=1024 align=0 color=8160916
+label shown x=676 y=81 w=100 h=0 text=-- font=1024 align=16 color=8160916
+label shown x=606 y=141 w=70 h=0 text=tail font=1024 align=0 color=8160916
+label shown x=676 y=141 w=100 h=0 text=-- font=1024 align=16 color=8160916
+rectangle shown x=300 y=206 w=490 h=148 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=300 y=206 w=490 h=148 color=2764083 filled=0 rounded=7 thickness=1
+vline shown x=420 y=214 w=1 h=132 color=2764083
+vline shown x=544 y=214 w=1 h=132 color=2764083
+vline shown x=668 y=214 w=1 h=132 color=2764083
+label shown x=310 y=216 w=96 h=0 text=AMPS font=768 align=0 color=8160916
+label shown x=371 y=216 w=35 h=0 text=(A) font=768 align=16 color=8160916
+label shown x=310 y=260 w=96 h=0 text=118 font=1280 align=0 color=16777215
+label shown x=310 y=332 w=96 h=0 text=max 118 font=768 align=0 color=15774761
+label shown x=434 y=216 w=96 h=0 text=VBAT font=768 align=0 color=8160916
+label shown x=495 y=216 w=35 h=0 text=(V) font=768 align=16 color=8160916
+label shown x=434 y=260 w=96 h=0 text=23.7 font=1280 align=0 color=16777215
+label shown x=434 y=332 w=96 h=0 text=min 23.7 font=768 align=0 color=8160916
+label shown x=558 y=216 w=96 h=0 text=BEC font=768 align=0 color=8160916
+label shown x=619 y=216 w=35 h=0 text=(V) font=768 align=16 color=8160916
+label shown x=558 y=260 w=96 h=0 text=-- font=1280 align=32 color=8160916
+label shown x=558 y=332 w=96 h=0 text= font=768 align=0 color=8160916
+label shown x=682 y=216 w=96 h=0 text=ESC T font=768 align=0 color=8160916
+label shown x=743 y=216 w=35 h=0 text=(°C) font=768 align=16 color=8160916
+label shown x=682 y=260 w=96 h=0 text=-- font=1280 align=32 color=8160916
+label shown x=682 y=332 w=96 h=0 text= font=768 align=0 color=8160916
+label shown x=10 y=368 w=780 h=0 text=BATTERY · 23.7V · 1400 mAh used font=768 align=0 color=8160916
+rectangle shown x=10 y=392 w=780 h=44 color=855569 filled=1 rounded=5 thickness=1
+rectangle shown x=10 y=392 w=780 h=44 color=2764083 filled=0 rounded=5 thickness=1
+rectangle shown x=12 y=394 w=485 h=40 color=2278750 filled=1 rounded=3 thickness=0
+label shown x=12 y=394 w=485 h=0 text=62% font=1024 align=32 color=0
+label shown x=10 y=440 w=60 h=0 text=0% font=768 align=0 color=8160916
+label shown x=175 y=440 w=60 h=0 text=25% font=768 align=32 color=8160916
+label shown x=370 y=440 w=60 h=0 text=50% font=768 align=32 color=8160916
+label shown x=565 y=440 w=60 h=0 text=75% font=768 align=32 color=8160916
+label shown x=730 y=440 w=60 h=0 text=100% font=768 align=16 color=8160916
+== betaflight #2
+rectangle shown x=0 y=0 w=800 h=480 color=0 filled=1 rounded=0 thickness=0
+label shown x=10 y=6 w=260 h=0 text=Layout M2 font=1024 align=0 color=16777215
+label shown x=300 y=-1 w=200 h=0 text=12:34 font=1280 align=32 color=16777215
+label shown x=500 y=5 w=200 h=0 text=NO ARM TELE font=1024 align=32 color=8160916
+button shown x=708 y=0 w=56 h=52 text= color=0 textColor=16777215 cornerRadius=4
+rectangle shown x=720 y=30 w=6 h=6 color=2278750 filled=1 rounded=0 thickness=0
+rectangle shown x=730 y=26 w=6 h=10 color=2278750 filled=1 rounded=0 thickness=0
+rectangle shown x=740 y=22 w=6 h=14 color=2278750 filled=1 rounded=0 thickness=0
+rectangle shown x=750 y=18 w=6 h=18 color=2278750 filled=1 rounded=0 thickness=0
+rectangle shown x=770 y=14 w=20 h=28 color=855569 filled=1 rounded=3 thickness=1
+rectangle shown x=770 y=14 w=20 h=28 color=8160916 filled=0 rounded=3 thickness=1
+rectangle shown x=775 y=10 w=10 h=3 color=8160916 filled=1 rounded=1 thickness=0
+rectangle shown x=772 y=23 w=16 h=17 color=2278750 filled=1 rounded=2 thickness=0
+hline shown x=0 y=46 w=800 h=1 color=2764083
+rectangle shown x=10 y=56 w=280 h=180 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=10 y=56 w=280 h=180 color=2764083 filled=0 rounded=7 thickness=1
+image shown x=14 y=60 w=272 h=144 fill=false
+label shown x=10 y=124 w=280 h=0 text=no model image font=768 align=32 color=8160916
+hline shown x=18 y=208 w=264 h=1 color=2764083
+label shown x=10 y=213 w=280 h=0 text=0 Flights font=768 align=32 color=16777215
+rectangle shown x=10 y=246 w=280 h=108 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=10 y=246 w=280 h=108 color=2764083 filled=0 rounded=7 thickness=1
+label shown x=10 y=260 w=280 h=0 text=GOVERNOR font=1024 align=32 color=6280124
+label shown x=10 y=296 w=280 h=0 text=-- font=1280 align=32 color=8160916
+rectangle shown x=300 y=56 w=490 h=140 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=300 y=56 w=490 h=140 color=2764083 filled=0 rounded=7 thickness=1
+label shown x=314 y=59 w=285 h=0 text=HEADSPEED RPM font=1024 align=0 color=8160916
+label shown x=314 y=98 w=230 h=0 text=-- font=1536 align=0 color=8160916
+label shown x=606 y=81 w=70 h=0 text=max font=1024 align=0 color=8160916
+label shown x=676 y=81 w=100 h=0 text=-- font=1024 align=16 color=8160916
+label shown x=606 y=141 w=70 h=0 text=tail font=1024 align=0 color=8160916
+label shown x=676 y=141 w=100 h=0 text=-- font=1024 align=16 color=8160916
+rectangle shown x=300 y=206 w=490 h=148 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=300 y=206 w=490 h=148 color=2764083 filled=0 rounded=7 thickness=1
+vline shown x=420 y=214 w=1 h=132 color=2764083
+vline shown x=544 y=214 w=1 h=132 color=2764083
+vline shown x=668 y=214 w=1 h=132 color=2764083
+label shown x=310 y=216 w=96 h=0 text=AMPS font=768 align=0 color=8160916
+label shown x=371 y=216 w=35 h=0 text=(A) font=768 align=16 color=8160916
+label shown x=310 y=260 w=96 h=0 text=40 font=1280 align=0 color=16777215
+label shown x=310 y=332 w=96 h=0 text=max 118 font=768 align=0 color=15774761
+label shown x=434 y=216 w=96 h=0 text=VBAT font=768 align=0 color=8160916
+label shown x=495 y=216 w=35 h=0 text=(V) font=768 align=16 color=8160916
+label shown x=434 y=260 w=96 h=0 text=21.5 font=1280 align=0 color=16777215
+label shown x=434 y=332 w=96 h=0 text=min 21.5 font=768 align=0 color=8160916
+label shown x=558 y=216 w=96 h=0 text=BEC font=768 align=0 color=8160916
+label shown x=619 y=216 w=35 h=0 text=(V) font=768 align=16 color=8160916
+label shown x=558 y=260 w=96 h=0 text=-- font=1280 align=32 color=8160916
+label shown x=558 y=332 w=96 h=0 text= font=768 align=0 color=8160916
+label shown x=682 y=216 w=96 h=0 text=ESC T font=768 align=0 color=8160916
+label shown x=743 y=216 w=35 h=0 text=(°C) font=768 align=16 color=8160916
+label shown x=682 y=260 w=96 h=0 text=-- font=1280 align=32 color=8160916
+label shown x=682 y=332 w=96 h=0 text= font=768 align=0 color=8160916
+label shown x=10 y=368 w=780 h=0 text=BATTERY · 21.5V · 1400 mAh used font=768 align=0 color=8160916
+rectangle shown x=10 y=392 w=780 h=44 color=855569 filled=1 rounded=5 thickness=1
+rectangle shown x=10 y=392 w=780 h=44 color=2764083 filled=0 rounded=5 thickness=1
+rectangle shown x=12 y=394 w=485 h=40 color=2278750 filled=1 rounded=3 thickness=0
+label shown x=12 y=394 w=485 h=0 text=62% font=1024 align=32 color=0
+label shown x=10 y=440 w=60 h=0 text=0% font=768 align=0 color=8160916
+label shown x=175 y=440 w=60 h=0 text=25% font=768 align=32 color=8160916
+label shown x=370 y=440 w=60 h=0 text=50% font=768 align=32 color=8160916
+label shown x=565 y=440 w=60 h=0 text=75% font=768 align=32 color=8160916
+label shown x=730 y=440 w=60 h=0 text=100% font=768 align=16 color=8160916
+== no telemetry #1
+rectangle shown x=0 y=0 w=800 h=480 color=0 filled=1 rounded=0 thickness=0
+label shown x=10 y=6 w=260 h=0 text=Layout M2 font=1024 align=0 color=16777215
+label shown x=300 y=-1 w=200 h=0 text=12:34 font=1280 align=32 color=16777215
+label shown x=500 y=5 w=200 h=0 text=NO ARM TELE font=1024 align=32 color=8160916
+button shown x=708 y=0 w=56 h=52 text= color=0 textColor=16777215 cornerRadius=4
+rectangle shown x=720 y=30 w=6 h=6 color=2764083 filled=1 rounded=0 thickness=0
+rectangle shown x=730 y=26 w=6 h=10 color=2764083 filled=1 rounded=0 thickness=0
+rectangle shown x=740 y=22 w=6 h=14 color=2764083 filled=1 rounded=0 thickness=0
+rectangle shown x=750 y=18 w=6 h=18 color=2764083 filled=1 rounded=0 thickness=0
+rectangle shown x=770 y=14 w=20 h=28 color=855569 filled=1 rounded=3 thickness=1
+rectangle shown x=770 y=14 w=20 h=28 color=8160916 filled=0 rounded=3 thickness=1
+rectangle shown x=775 y=10 w=10 h=3 color=8160916 filled=1 rounded=1 thickness=0
+rectangle hidden x=772 y=40 w=16 h=1 color=15680580 filled=1 rounded=2 thickness=0
+hline shown x=0 y=46 w=800 h=1 color=2764083
+rectangle shown x=10 y=56 w=280 h=180 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=10 y=56 w=280 h=180 color=2764083 filled=0 rounded=7 thickness=1
+image shown x=14 y=60 w=272 h=144 fill=false
+label shown x=10 y=124 w=280 h=0 text=no model image font=768 align=32 color=8160916
+hline shown x=18 y=208 w=264 h=1 color=2764083
+label shown x=10 y=213 w=280 h=0 text=0 Flights font=768 align=32 color=16777215
+rectangle shown x=10 y=246 w=280 h=108 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=10 y=246 w=280 h=108 color=2764083 filled=0 rounded=7 thickness=1
+label shown x=10 y=260 w=280 h=0 text=GOVERNOR font=1024 align=32 color=6280124
+label shown x=10 y=296 w=280 h=0 text=-- font=1280 align=32 color=8160916
+rectangle shown x=300 y=56 w=490 h=140 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=300 y=56 w=490 h=140 color=2764083 filled=0 rounded=7 thickness=1
+label shown x=314 y=59 w=285 h=0 text=HEADSPEED RPM font=1024 align=0 color=8160916
+label shown x=314 y=98 w=230 h=0 text=-- font=1536 align=0 color=8160916
+label shown x=606 y=81 w=70 h=0 text=max font=1024 align=0 color=8160916
+label shown x=676 y=81 w=100 h=0 text=-- font=1024 align=16 color=8160916
+label shown x=606 y=141 w=70 h=0 text=tail font=1024 align=0 color=8160916
+label shown x=676 y=141 w=100 h=0 text=-- font=1024 align=16 color=8160916
+rectangle shown x=300 y=206 w=490 h=148 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=300 y=206 w=490 h=148 color=2764083 filled=0 rounded=7 thickness=1
+vline shown x=420 y=214 w=1 h=132 color=2764083
+vline shown x=544 y=214 w=1 h=132 color=2764083
+vline shown x=668 y=214 w=1 h=132 color=2764083
+label shown x=310 y=216 w=96 h=0 text=AMPS font=768 align=0 color=8160916
+label shown x=371 y=216 w=35 h=0 text=(A) font=768 align=16 color=8160916
+label shown x=310 y=260 w=96 h=0 text=-- font=1280 align=32 color=8160916
+label shown x=310 y=332 w=96 h=0 text= font=768 align=0 color=8160916
+label shown x=434 y=216 w=96 h=0 text=CELL font=768 align=0 color=8160916
+label shown x=495 y=216 w=35 h=0 text=(V) font=768 align=16 color=8160916
+label shown x=434 y=260 w=96 h=0 text=-- font=1280 align=32 color=8160916
+label shown x=434 y=332 w=96 h=0 text=min -- font=768 align=0 color=8160916
+label shown x=558 y=216 w=96 h=0 text=BEC font=768 align=0 color=8160916
+label shown x=619 y=216 w=35 h=0 text=(V) font=768 align=16 color=8160916
+label shown x=558 y=260 w=96 h=0 text=-- font=1280 align=32 color=8160916
+label shown x=558 y=332 w=96 h=0 text= font=768 align=0 color=8160916
+label shown x=682 y=216 w=96 h=0 text=ESC T font=768 align=0 color=8160916
+label shown x=743 y=216 w=35 h=0 text=(°C) font=768 align=16 color=8160916
+label shown x=682 y=260 w=96 h=0 text=-- font=1280 align=32 color=8160916
+label shown x=682 y=332 w=96 h=0 text= font=768 align=0 color=8160916
+label shown x=10 y=368 w=780 h=0 text=BATTERY · no data font=768 align=0 color=8160916
+rectangle shown x=10 y=392 w=780 h=44 color=855569 filled=1 rounded=5 thickness=1
+rectangle shown x=10 y=392 w=780 h=44 color=2764083 filled=0 rounded=5 thickness=1
+rectangle hidden x=12 y=394 w=1 h=40 color=2278750 filled=1 rounded=3 thickness=0
+label shown x=10 y=394 w=780 h=0 text=NO DATA font=1024 align=32 color=15680580
+label hidden x=10 y=440 w=60 h=0 text=0% font=768 align=0 color=8160916
+label hidden x=175 y=440 w=60 h=0 text=25% font=768 align=32 color=8160916
+label hidden x=370 y=440 w=60 h=0 text=50% font=768 align=32 color=8160916
+label hidden x=565 y=440 w=60 h=0 text=75% font=768 align=32 color=8160916
+label hidden x=730 y=440 w=60 h=0 text=100% font=768 align=16 color=8160916
+== no telemetry #2
+rectangle shown x=0 y=0 w=800 h=480 color=0 filled=1 rounded=0 thickness=0
+label shown x=10 y=6 w=260 h=0 text=Layout M2 font=1024 align=0 color=16777215
+label shown x=300 y=-1 w=200 h=0 text=12:34 font=1280 align=32 color=16777215
+label shown x=500 y=5 w=200 h=0 text=NO ARM TELE font=1024 align=32 color=8160916
+button shown x=708 y=0 w=56 h=52 text= color=0 textColor=16777215 cornerRadius=4
+rectangle shown x=720 y=30 w=6 h=6 color=2764083 filled=1 rounded=0 thickness=0
+rectangle shown x=730 y=26 w=6 h=10 color=2764083 filled=1 rounded=0 thickness=0
+rectangle shown x=740 y=22 w=6 h=14 color=2764083 filled=1 rounded=0 thickness=0
+rectangle shown x=750 y=18 w=6 h=18 color=2764083 filled=1 rounded=0 thickness=0
+rectangle shown x=770 y=14 w=20 h=28 color=855569 filled=1 rounded=3 thickness=1
+rectangle shown x=770 y=14 w=20 h=28 color=8160916 filled=0 rounded=3 thickness=1
+rectangle shown x=775 y=10 w=10 h=3 color=8160916 filled=1 rounded=1 thickness=0
+rectangle hidden x=772 y=40 w=16 h=1 color=15680580 filled=1 rounded=2 thickness=0
+hline shown x=0 y=46 w=800 h=1 color=2764083
+rectangle shown x=10 y=56 w=280 h=180 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=10 y=56 w=280 h=180 color=2764083 filled=0 rounded=7 thickness=1
+image shown x=14 y=60 w=272 h=144 fill=false
+label shown x=10 y=124 w=280 h=0 text=no model image font=768 align=32 color=8160916
+hline shown x=18 y=208 w=264 h=1 color=2764083
+label shown x=10 y=213 w=280 h=0 text=0 Flights font=768 align=32 color=16777215
+rectangle shown x=10 y=246 w=280 h=108 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=10 y=246 w=280 h=108 color=2764083 filled=0 rounded=7 thickness=1
+label shown x=10 y=260 w=280 h=0 text=GOVERNOR font=1024 align=32 color=6280124
+label shown x=10 y=296 w=280 h=0 text=-- font=1280 align=32 color=8160916
+rectangle shown x=300 y=56 w=490 h=140 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=300 y=56 w=490 h=140 color=2764083 filled=0 rounded=7 thickness=1
+label shown x=314 y=59 w=285 h=0 text=HEADSPEED RPM font=1024 align=0 color=8160916
+label shown x=314 y=98 w=230 h=0 text=-- font=1536 align=0 color=8160916
+label shown x=606 y=81 w=70 h=0 text=max font=1024 align=0 color=8160916
+label shown x=676 y=81 w=100 h=0 text=-- font=1024 align=16 color=8160916
+label shown x=606 y=141 w=70 h=0 text=tail font=1024 align=0 color=8160916
+label shown x=676 y=141 w=100 h=0 text=-- font=1024 align=16 color=8160916
+rectangle shown x=300 y=206 w=490 h=148 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=300 y=206 w=490 h=148 color=2764083 filled=0 rounded=7 thickness=1
+vline shown x=420 y=214 w=1 h=132 color=2764083
+vline shown x=544 y=214 w=1 h=132 color=2764083
+vline shown x=668 y=214 w=1 h=132 color=2764083
+label shown x=310 y=216 w=96 h=0 text=AMPS font=768 align=0 color=8160916
+label shown x=371 y=216 w=35 h=0 text=(A) font=768 align=16 color=8160916
+label shown x=310 y=260 w=96 h=0 text=-- font=1280 align=32 color=8160916
+label shown x=310 y=332 w=96 h=0 text= font=768 align=0 color=8160916
+label shown x=434 y=216 w=96 h=0 text=CELL font=768 align=0 color=8160916
+label shown x=495 y=216 w=35 h=0 text=(V) font=768 align=16 color=8160916
+label shown x=434 y=260 w=96 h=0 text=-- font=1280 align=32 color=8160916
+label shown x=434 y=332 w=96 h=0 text=min -- font=768 align=0 color=8160916
+label shown x=558 y=216 w=96 h=0 text=BEC font=768 align=0 color=8160916
+label shown x=619 y=216 w=35 h=0 text=(V) font=768 align=16 color=8160916
+label shown x=558 y=260 w=96 h=0 text=-- font=1280 align=32 color=8160916
+label shown x=558 y=332 w=96 h=0 text= font=768 align=0 color=8160916
+label shown x=682 y=216 w=96 h=0 text=ESC T font=768 align=0 color=8160916
+label shown x=743 y=216 w=35 h=0 text=(°C) font=768 align=16 color=8160916
+label shown x=682 y=260 w=96 h=0 text=-- font=1280 align=32 color=8160916
+label shown x=682 y=332 w=96 h=0 text= font=768 align=0 color=8160916
+label shown x=10 y=368 w=780 h=0 text=BATTERY · no data font=768 align=0 color=8160916
+rectangle shown x=10 y=392 w=780 h=44 color=855569 filled=1 rounded=5 thickness=1
+rectangle shown x=10 y=392 w=780 h=44 color=2764083 filled=0 rounded=5 thickness=1
+rectangle hidden x=12 y=394 w=1 h=40 color=2278750 filled=1 rounded=3 thickness=0
+label shown x=10 y=394 w=780 h=0 text=NO DATA font=1024 align=32 color=15680580
+label hidden x=10 y=440 w=60 h=0 text=0% font=768 align=0 color=8160916
+label hidden x=175 y=440 w=60 h=0 text=25% font=768 align=32 color=8160916
+label hidden x=370 y=440 w=60 h=0 text=50% font=768 align=32 color=8160916
+label hidden x=565 y=440 w=60 h=0 text=75% font=768 align=32 color=8160916
+label hidden x=730 y=440 w=60 h=0 text=100% font=768 align=16 color=8160916
+== disarmed flags #1
+rectangle shown x=0 y=0 w=800 h=480 color=0 filled=1 rounded=0 thickness=0
+label shown x=10 y=6 w=260 h=0 text=Layout M2 font=1024 align=0 color=16777215
+label shown x=300 y=-1 w=200 h=0 text=12:34 font=1280 align=32 color=16777215
+label shown x=500 y=5 w=200 h=0 text=THROTTLE · NO PREARM font=1024 align=32 color=15680580
+button shown x=708 y=0 w=56 h=52 text= color=0 textColor=16777215 cornerRadius=4
+rectangle shown x=720 y=30 w=6 h=6 color=2278750 filled=1 rounded=0 thickness=0
+rectangle shown x=730 y=26 w=6 h=10 color=2278750 filled=1 rounded=0 thickness=0
+rectangle shown x=740 y=22 w=6 h=14 color=2278750 filled=1 rounded=0 thickness=0
+rectangle shown x=750 y=18 w=6 h=18 color=2278750 filled=1 rounded=0 thickness=0
+rectangle shown x=770 y=14 w=20 h=28 color=855569 filled=1 rounded=3 thickness=1
+rectangle shown x=770 y=14 w=20 h=28 color=8160916 filled=0 rounded=3 thickness=1
+rectangle shown x=775 y=10 w=10 h=3 color=8160916 filled=1 rounded=1 thickness=0
+rectangle shown x=772 y=23 w=16 h=17 color=2278750 filled=1 rounded=2 thickness=0
+hline shown x=0 y=46 w=800 h=1 color=2764083
+rectangle shown x=10 y=56 w=280 h=180 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=10 y=56 w=280 h=180 color=2764083 filled=0 rounded=7 thickness=1
+image shown x=14 y=60 w=272 h=144 fill=false
+label shown x=10 y=124 w=280 h=0 text=no model image font=768 align=32 color=8160916
+hline shown x=18 y=208 w=264 h=1 color=2764083
+label shown x=10 y=213 w=280 h=0 text=0 Flights · P1 font=768 align=32 color=16777215
+rectangle shown x=10 y=246 w=280 h=108 color=2755853 filled=1 rounded=7 thickness=1
+rectangle shown x=10 y=246 w=280 h=108 color=5774107 filled=0 rounded=7 thickness=1
+label shown x=10 y=260 w=280 h=0 text=GOVERNOR font=1024 align=32 color=6280124
+label shown x=10 y=296 w=280 h=0 text=OFF font=1280 align=32 color=15680580
+rectangle shown x=300 y=56 w=490 h=140 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=300 y=56 w=490 h=140 color=2764083 filled=0 rounded=7 thickness=1
+label shown x=314 y=59 w=285 h=0 text=HEADSPEED RPM font=1024 align=0 color=8160916
+label shown x=314 y=98 w=230 h=0 text=1850 font=1536 align=0 color=16777215
+label shown x=606 y=81 w=70 h=0 text=max font=1024 align=0 color=8160916
+label shown x=676 y=81 w=100 h=0 text=1850 font=1024 align=16 color=15774761
+label shown x=606 y=141 w=70 h=0 text=tail font=1024 align=0 color=8160916
+label shown x=676 y=141 w=100 h=0 text=8900 font=1024 align=16 color=16777215
+rectangle shown x=300 y=206 w=490 h=148 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=300 y=206 w=490 h=148 color=2764083 filled=0 rounded=7 thickness=1
+vline shown x=420 y=214 w=1 h=132 color=2764083
+vline shown x=544 y=214 w=1 h=132 color=2764083
+vline shown x=668 y=214 w=1 h=132 color=2764083
+label shown x=310 y=216 w=96 h=0 text=AMPS font=768 align=0 color=8160916
+label shown x=371 y=216 w=35 h=0 text=(A) font=768 align=16 color=8160916
+label shown x=310 y=260 w=96 h=0 text=118 font=1280 align=0 color=16777215
+label shown x=310 y=332 w=96 h=0 text=max 118 font=768 align=0 color=15774761
+label shown x=434 y=216 w=96 h=0 text=CELL font=768 align=0 color=8160916
+label shown x=495 y=216 w=35 h=0 text=(V) font=768 align=16 color=8160916
+label shown x=434 y=260 w=96 h=0 text=3.95 font=1280 align=0 color=16777215
+label shown x=434 y=332 w=96 h=0 text=min 3.95 font=768 align=0 color=8160916
+label shown x=558 y=216 w=96 h=0 text=BEC font=768 align=0 color=8160916
+label shown x=619 y=216 w=35 h=0 text=(V) font=768 align=16 color=8160916
+label shown x=558 y=260 w=96 h=0 text=7.9 font=1280 align=0 color=16777215
+label shown x=558 y=332 w=96 h=0 text=min 7.9 font=768 align=0 color=8160916
+label shown x=682 y=216 w=96 h=0 text=ESC T font=768 align=0 color=8160916
+label shown x=743 y=216 w=35 h=0 text=(°C) font=768 align=16 color=8160916
+label shown x=682 y=260 w=96 h=0 text=101 font=1280 align=0 color=16777215
+label shown x=682 y=332 w=96 h=0 text=max 101 font=768 align=0 color=15774761
+label shown x=10 y=368 w=780 h=0 text=BATTERY · P1 · 6S · 23.7V · 1400 mAh used font=768 align=0 color=8160916
+rectangle shown x=10 y=392 w=780 h=44 color=855569 filled=1 rounded=5 thickness=1
+rectangle shown x=10 y=392 w=780 h=44 color=2764083 filled=0 rounded=5 thickness=1
+rectangle shown x=12 y=394 w=485 h=40 color=2278750 filled=1 rounded=3 thickness=0
+label shown x=12 y=394 w=485 h=0 text=62% font=1024 align=32 color=0
+label shown x=10 y=440 w=60 h=0 text=0% font=768 align=0 color=8160916
+label shown x=175 y=440 w=60 h=0 text=25% font=768 align=32 color=8160916
+label shown x=370 y=440 w=60 h=0 text=50% font=768 align=32 color=8160916
+label shown x=565 y=440 w=60 h=0 text=75% font=768 align=32 color=8160916
+label shown x=730 y=440 w=60 h=0 text=100% font=768 align=16 color=8160916
+== disarmed flags #2
+rectangle shown x=0 y=0 w=800 h=480 color=0 filled=1 rounded=0 thickness=0
+label shown x=10 y=6 w=260 h=0 text=Layout M2 font=1024 align=0 color=16777215
+label shown x=300 y=-1 w=200 h=0 text=12:34 font=1280 align=32 color=16777215
+label shown x=500 y=5 w=200 h=0 text=ARMED font=1024 align=32 color=15774761
+button shown x=708 y=0 w=56 h=52 text= color=0 textColor=16777215 cornerRadius=4
+rectangle shown x=720 y=30 w=6 h=6 color=2278750 filled=1 rounded=0 thickness=0
+rectangle shown x=730 y=26 w=6 h=10 color=2278750 filled=1 rounded=0 thickness=0
+rectangle shown x=740 y=22 w=6 h=14 color=2278750 filled=1 rounded=0 thickness=0
+rectangle shown x=750 y=18 w=6 h=18 color=2278750 filled=1 rounded=0 thickness=0
+rectangle shown x=770 y=14 w=20 h=28 color=855569 filled=1 rounded=3 thickness=1
+rectangle shown x=770 y=14 w=20 h=28 color=8160916 filled=0 rounded=3 thickness=1
+rectangle shown x=775 y=10 w=10 h=3 color=8160916 filled=1 rounded=1 thickness=0
+rectangle shown x=772 y=23 w=16 h=17 color=2278750 filled=1 rounded=2 thickness=0
+hline shown x=0 y=46 w=800 h=1 color=2764083
+rectangle shown x=10 y=56 w=280 h=180 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=10 y=56 w=280 h=180 color=2764083 filled=0 rounded=7 thickness=1
+image shown x=14 y=60 w=272 h=144 fill=false
+label shown x=10 y=124 w=280 h=0 text=no model image font=768 align=32 color=8160916
+hline shown x=18 y=208 w=264 h=1 color=2764083
+label shown x=10 y=213 w=280 h=0 text=0 Flights · P1 font=768 align=32 color=16777215
+rectangle shown x=10 y=246 w=280 h=108 color=797206 filled=1 rounded=7 thickness=1
+rectangle shown x=10 y=246 w=280 h=108 color=1920298 filled=0 rounded=7 thickness=1
+label shown x=10 y=260 w=280 h=0 text=GOVERNOR font=1024 align=32 color=6280124
+label shown x=10 y=296 w=280 h=0 text=ACTIVE font=1280 align=32 color=2278750
+rectangle shown x=300 y=56 w=490 h=140 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=300 y=56 w=490 h=140 color=2764083 filled=0 rounded=7 thickness=1
+label shown x=314 y=59 w=285 h=0 text=HEADSPEED RPM font=1024 align=0 color=8160916
+label shown x=314 y=98 w=230 h=0 text=1850 font=1536 align=0 color=16777215
+label shown x=606 y=81 w=70 h=0 text=max font=1024 align=0 color=8160916
+label shown x=676 y=81 w=100 h=0 text=1850 font=1024 align=16 color=15774761
+label shown x=606 y=141 w=70 h=0 text=tail font=1024 align=0 color=8160916
+label shown x=676 y=141 w=100 h=0 text=8900 font=1024 align=16 color=16777215
+rectangle shown x=300 y=206 w=490 h=148 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=300 y=206 w=490 h=148 color=2764083 filled=0 rounded=7 thickness=1
+vline shown x=420 y=214 w=1 h=132 color=2764083
+vline shown x=544 y=214 w=1 h=132 color=2764083
+vline shown x=668 y=214 w=1 h=132 color=2764083
+label shown x=310 y=216 w=96 h=0 text=AMPS font=768 align=0 color=8160916
+label shown x=371 y=216 w=35 h=0 text=(A) font=768 align=16 color=8160916
+label shown x=310 y=260 w=96 h=0 text=118 font=1280 align=0 color=16777215
+label shown x=310 y=332 w=96 h=0 text=max 118 font=768 align=0 color=15774761
+label shown x=434 y=216 w=96 h=0 text=CELL font=768 align=0 color=8160916
+label shown x=495 y=216 w=35 h=0 text=(V) font=768 align=16 color=8160916
+label shown x=434 y=260 w=96 h=0 text=3.95 font=1280 align=0 color=16777215
+label shown x=434 y=332 w=96 h=0 text=min 3.95 font=768 align=0 color=8160916
+label shown x=558 y=216 w=96 h=0 text=BEC font=768 align=0 color=8160916
+label shown x=619 y=216 w=35 h=0 text=(V) font=768 align=16 color=8160916
+label shown x=558 y=260 w=96 h=0 text=7.9 font=1280 align=0 color=16777215
+label shown x=558 y=332 w=96 h=0 text=min 7.9 font=768 align=0 color=8160916
+label shown x=682 y=216 w=96 h=0 text=ESC T font=768 align=0 color=8160916
+label shown x=743 y=216 w=35 h=0 text=(°C) font=768 align=16 color=8160916
+label shown x=682 y=260 w=96 h=0 text=101 font=1280 align=0 color=16777215
+label shown x=682 y=332 w=96 h=0 text=max 101 font=768 align=0 color=15774761
+label shown x=10 y=368 w=780 h=0 text=BATTERY · P1 · 6S · 23.7V · 1400 mAh used font=768 align=0 color=8160916
+rectangle shown x=10 y=392 w=780 h=44 color=855569 filled=1 rounded=5 thickness=1
+rectangle shown x=10 y=392 w=780 h=44 color=2764083 filled=0 rounded=5 thickness=1
+rectangle shown x=12 y=394 w=485 h=40 color=2278750 filled=1 rounded=3 thickness=0
+label shown x=12 y=394 w=485 h=0 text=62% font=1024 align=32 color=0
+label shown x=10 y=440 w=60 h=0 text=0% font=768 align=0 color=8160916
+label shown x=175 y=440 w=60 h=0 text=25% font=768 align=32 color=8160916
+label shown x=370 y=440 w=60 h=0 text=50% font=768 align=32 color=8160916
+label shown x=565 y=440 w=60 h=0 text=75% font=768 align=32 color=8160916
+label shown x=730 y=440 w=60 h=0 text=100% font=768 align=16 color=8160916
+== nitro warnings #1
+rectangle shown x=0 y=0 w=800 h=480 color=0 filled=1 rounded=0 thickness=0
+label shown x=10 y=6 w=260 h=0 text=Layout M2 font=1024 align=0 color=16777215
+label shown x=300 y=-1 w=200 h=0 text=12:34 font=1280 align=32 color=16777215
+label shown x=500 y=5 w=200 h=0 text=ARMED font=1024 align=32 color=15774761
+button shown x=708 y=0 w=56 h=52 text= color=0 textColor=16777215 cornerRadius=4
+rectangle shown x=720 y=30 w=6 h=6 color=2278750 filled=1 rounded=0 thickness=0
+rectangle shown x=730 y=26 w=6 h=10 color=2278750 filled=1 rounded=0 thickness=0
+rectangle shown x=740 y=22 w=6 h=14 color=2278750 filled=1 rounded=0 thickness=0
+rectangle shown x=750 y=18 w=6 h=18 color=2278750 filled=1 rounded=0 thickness=0
+rectangle shown x=770 y=14 w=20 h=28 color=855569 filled=1 rounded=3 thickness=1
+rectangle shown x=770 y=14 w=20 h=28 color=8160916 filled=0 rounded=3 thickness=1
+rectangle shown x=775 y=10 w=10 h=3 color=8160916 filled=1 rounded=1 thickness=0
+rectangle shown x=772 y=23 w=16 h=17 color=2278750 filled=1 rounded=2 thickness=0
+hline shown x=0 y=46 w=800 h=1 color=2764083
+rectangle shown x=10 y=56 w=280 h=180 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=10 y=56 w=280 h=180 color=2764083 filled=0 rounded=7 thickness=1
+image shown x=14 y=60 w=272 h=144 fill=false
+label shown x=10 y=124 w=280 h=0 text=no model image font=768 align=32 color=8160916
+hline shown x=18 y=208 w=264 h=1 color=2764083
+label shown x=10 y=213 w=280 h=0 text=0 Flights · P1 font=768 align=32 color=16777215
+rectangle shown x=10 y=246 w=280 h=108 color=797206 filled=1 rounded=7 thickness=1
+rectangle shown x=10 y=246 w=280 h=108 color=1920298 filled=0 rounded=7 thickness=1
+label shown x=10 y=260 w=280 h=0 text=GOVERNOR font=1024 align=32 color=6280124
+label shown x=10 y=296 w=280 h=0 text=ACTIVE font=1280 align=32 color=2278750
+rectangle shown x=300 y=56 w=490 h=140 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=300 y=56 w=490 h=140 color=2764083 filled=0 rounded=7 thickness=1
+label shown x=314 y=59 w=285 h=0 text=HEADSPEED RPM font=1024 align=0 color=8160916
+label shown x=314 y=98 w=230 h=0 text=1850 font=1536 align=0 color=16777215
+label shown x=606 y=81 w=70 h=0 text=max font=1024 align=0 color=8160916
+label shown x=676 y=81 w=100 h=0 text=1850 font=1024 align=16 color=15774761
+label shown x=606 y=141 w=70 h=0 text=tail font=1024 align=0 color=8160916
+label shown x=676 y=141 w=100 h=0 text=8900 font=1024 align=16 color=16777215
+rectangle shown x=300 y=206 w=490 h=148 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=300 y=206 w=490 h=148 color=2764083 filled=0 rounded=7 thickness=1
+vline shown x=545 y=214 w=1 h=132 color=2764083
+label shown x=310 y=216 w=221 h=0 text=Temp 1 font=768 align=0 color=8160916
+label shown x=496 y=216 w=35 h=0 text=(°C) font=768 align=16 color=8160916
+label shown x=310 y=260 w=221 h=0 text=101 font=1280 align=0 color=16777215
+label shown x=310 y=332 w=221 h=0 text=max 101 font=768 align=0 color=15774761
+label shown x=559 y=216 w=221 h=0 text=Temp 2 font=768 align=0 color=8160916
+label shown x=745 y=216 w=35 h=0 text=(°C) font=768 align=16 color=8160916
+label shown x=559 y=260 w=221 h=0 text=48 font=1280 align=0 color=16777215
+label shown x=559 y=332 w=221 h=0 text=max 48 font=768 align=0 color=15774761
+label shown x=10 y=368 w=780 h=0 text=RX · 7.90V font=768 align=0 color=8160916
+rectangle shown x=10 y=392 w=780 h=44 color=855569 filled=1 rounded=5 thickness=1
+rectangle shown x=10 y=392 w=780 h=44 color=2764083 filled=0 rounded=5 thickness=1
+rectangle hidden x=12 y=394 w=1 h=40 color=15680580 filled=1 rounded=3 thickness=0
+label hidden x=12 y=394 w=1 h=0 text=0% font=1024 align=32 color=0
+label shown x=160 y=368 w=630 h=0 text=SELECT A PHYSICAL MOTOR SWITCH · CHECK RX PACK SETTINGS font=768 align=16 color=15680580
+label shown x=10 y=440 w=220 h=0 text=min 7.90V font=768 align=0 color=8160916
+label shown x=570 y=440 w=220 h=0 text=INVALID RANGE font=768 align=16 color=15680580
+== nitro warnings #2
+rectangle shown x=0 y=0 w=800 h=480 color=0 filled=1 rounded=0 thickness=0
+label shown x=10 y=6 w=260 h=0 text=Layout M2 font=1024 align=0 color=16777215
+label shown x=300 y=-1 w=200 h=0 text=12:34 font=1280 align=32 color=16777215
+label shown x=500 y=5 w=200 h=0 text=ARMED font=1024 align=32 color=15774761
+button shown x=708 y=0 w=56 h=52 text= color=0 textColor=16777215 cornerRadius=4
+rectangle shown x=720 y=30 w=6 h=6 color=2278750 filled=1 rounded=0 thickness=0
+rectangle shown x=730 y=26 w=6 h=10 color=2278750 filled=1 rounded=0 thickness=0
+rectangle shown x=740 y=22 w=6 h=14 color=2278750 filled=1 rounded=0 thickness=0
+rectangle shown x=750 y=18 w=6 h=18 color=2278750 filled=1 rounded=0 thickness=0
+rectangle shown x=770 y=14 w=20 h=28 color=855569 filled=1 rounded=3 thickness=1
+rectangle shown x=770 y=14 w=20 h=28 color=8160916 filled=0 rounded=3 thickness=1
+rectangle shown x=775 y=10 w=10 h=3 color=8160916 filled=1 rounded=1 thickness=0
+rectangle shown x=772 y=23 w=16 h=17 color=2278750 filled=1 rounded=2 thickness=0
+hline shown x=0 y=46 w=800 h=1 color=2764083
+rectangle shown x=10 y=56 w=280 h=180 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=10 y=56 w=280 h=180 color=2764083 filled=0 rounded=7 thickness=1
+image shown x=14 y=60 w=272 h=144 fill=false
+label shown x=10 y=124 w=280 h=0 text=no model image font=768 align=32 color=8160916
+hline shown x=18 y=208 w=264 h=1 color=2764083
+label shown x=10 y=213 w=280 h=0 text=0 Flights · P1 font=768 align=32 color=16777215
+rectangle shown x=10 y=246 w=280 h=108 color=797206 filled=1 rounded=7 thickness=1
+rectangle shown x=10 y=246 w=280 h=108 color=1920298 filled=0 rounded=7 thickness=1
+label shown x=10 y=260 w=280 h=0 text=GOVERNOR font=1024 align=32 color=6280124
+label shown x=10 y=296 w=280 h=0 text=ACTIVE font=1280 align=32 color=2278750
+rectangle shown x=300 y=56 w=490 h=140 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=300 y=56 w=490 h=140 color=2764083 filled=0 rounded=7 thickness=1
+label shown x=314 y=59 w=285 h=0 text=HEADSPEED RPM font=1024 align=0 color=8160916
+label shown x=314 y=98 w=230 h=0 text=1850 font=1536 align=0 color=16777215
+label shown x=606 y=81 w=70 h=0 text=max font=1024 align=0 color=8160916
+label shown x=676 y=81 w=100 h=0 text=1850 font=1024 align=16 color=15774761
+label shown x=606 y=141 w=70 h=0 text=tail font=1024 align=0 color=8160916
+label shown x=676 y=141 w=100 h=0 text=8900 font=1024 align=16 color=16777215
+rectangle shown x=300 y=206 w=490 h=148 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=300 y=206 w=490 h=148 color=2764083 filled=0 rounded=7 thickness=1
+vline shown x=545 y=214 w=1 h=132 color=2764083
+label shown x=310 y=216 w=221 h=0 text=Temp 1 font=768 align=0 color=8160916
+label shown x=496 y=216 w=35 h=0 text=(°C) font=768 align=16 color=8160916
+label shown x=310 y=260 w=221 h=0 text=101 font=1280 align=0 color=16777215
+label shown x=310 y=332 w=221 h=0 text=max 101 font=768 align=0 color=15774761
+label shown x=559 y=216 w=221 h=0 text=Temp 2 font=768 align=0 color=8160916
+label shown x=745 y=216 w=35 h=0 text=(°C) font=768 align=16 color=8160916
+label shown x=559 y=260 w=221 h=0 text=48 font=1280 align=0 color=16777215
+label shown x=559 y=332 w=221 h=0 text=max 48 font=768 align=0 color=15774761
+label shown x=10 y=368 w=780 h=0 text=RX · 7.90V font=768 align=0 color=8160916
+rectangle shown x=10 y=392 w=780 h=44 color=855569 filled=1 rounded=5 thickness=1
+rectangle shown x=10 y=392 w=780 h=44 color=2764083 filled=0 rounded=5 thickness=1
+rectangle hidden x=12 y=394 w=1 h=40 color=15680580 filled=1 rounded=3 thickness=0
+label hidden x=12 y=394 w=1 h=0 text=0% font=1024 align=32 color=0
+label shown x=160 y=368 w=630 h=0 text=SELECT A PHYSICAL MOTOR SWITCH · CHECK RX PACK SETTINGS font=768 align=16 color=15680580
+label shown x=10 y=440 w=220 h=0 text=min 7.90V font=768 align=0 color=8160916
+label shown x=570 y=440 w=220 h=0 text=INVALID RANGE font=768 align=16 color=15680580
+== transparent #1
+label shown x=10 y=6 w=260 h=0 text=Layout M2 font=1024 align=0 color=16777215
+label shown x=300 y=-1 w=200 h=0 text=12:34 font=1280 align=32 color=16777215
+label shown x=500 y=5 w=200 h=0 text=ARMED font=1024 align=32 color=15774761
+button shown x=708 y=0 w=56 h=52 text= color=0 textColor=16777215 cornerRadius=4
+rectangle shown x=720 y=30 w=6 h=6 color=2278750 filled=1 rounded=0 thickness=0
+rectangle shown x=730 y=26 w=6 h=10 color=2278750 filled=1 rounded=0 thickness=0
+rectangle shown x=740 y=22 w=6 h=14 color=2278750 filled=1 rounded=0 thickness=0
+rectangle shown x=750 y=18 w=6 h=18 color=2278750 filled=1 rounded=0 thickness=0
+rectangle shown x=770 y=14 w=20 h=28 color=855569 filled=1 rounded=3 thickness=1
+rectangle shown x=770 y=14 w=20 h=28 color=8160916 filled=0 rounded=3 thickness=1
+rectangle shown x=775 y=10 w=10 h=3 color=8160916 filled=1 rounded=1 thickness=0
+rectangle shown x=772 y=23 w=16 h=17 color=2278750 filled=1 rounded=2 thickness=0
+hline shown x=0 y=46 w=800 h=1 color=2764083
+rectangle shown x=10 y=56 w=280 h=180 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=10 y=56 w=280 h=180 color=2764083 filled=0 rounded=7 thickness=1
+image shown x=14 y=60 w=272 h=144 fill=false
+label shown x=10 y=124 w=280 h=0 text=no model image font=768 align=32 color=8160916
+hline shown x=18 y=208 w=264 h=1 color=2764083
+label shown x=10 y=213 w=280 h=0 text=0 Flights · P1 font=768 align=32 color=16777215
+rectangle shown x=10 y=246 w=280 h=108 color=797206 filled=1 rounded=7 thickness=1
+rectangle shown x=10 y=246 w=280 h=108 color=1920298 filled=0 rounded=7 thickness=1
+label shown x=10 y=260 w=280 h=0 text=GOVERNOR font=1024 align=32 color=6280124
+label shown x=10 y=296 w=280 h=0 text=ACTIVE font=1280 align=32 color=2278750
+rectangle shown x=300 y=56 w=490 h=140 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=300 y=56 w=490 h=140 color=2764083 filled=0 rounded=7 thickness=1
+label shown x=314 y=59 w=285 h=0 text=HEADSPEED RPM font=1024 align=0 color=8160916
+label shown x=314 y=98 w=230 h=0 text=1850 font=1536 align=0 color=16777215
+label shown x=606 y=81 w=70 h=0 text=max font=1024 align=0 color=8160916
+label shown x=676 y=81 w=100 h=0 text=1850 font=1024 align=16 color=15774761
+label shown x=606 y=141 w=70 h=0 text=tail font=1024 align=0 color=8160916
+label shown x=676 y=141 w=100 h=0 text=8900 font=1024 align=16 color=16777215
+rectangle shown x=300 y=206 w=490 h=148 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=300 y=206 w=490 h=148 color=2764083 filled=0 rounded=7 thickness=1
+vline shown x=420 y=214 w=1 h=132 color=2764083
+vline shown x=544 y=214 w=1 h=132 color=2764083
+vline shown x=668 y=214 w=1 h=132 color=2764083
+label shown x=310 y=216 w=96 h=0 text=AMPS font=768 align=0 color=8160916
+label shown x=371 y=216 w=35 h=0 text=(A) font=768 align=16 color=8160916
+label shown x=310 y=260 w=96 h=0 text=118 font=1280 align=0 color=16777215
+label shown x=310 y=332 w=96 h=0 text=max 118 font=768 align=0 color=15774761
+label shown x=434 y=216 w=96 h=0 text=CELL font=768 align=0 color=8160916
+label shown x=495 y=216 w=35 h=0 text=(V) font=768 align=16 color=8160916
+label shown x=434 y=260 w=96 h=0 text=3.95 font=1280 align=0 color=16777215
+label shown x=434 y=332 w=96 h=0 text=min 3.95 font=768 align=0 color=8160916
+label shown x=558 y=216 w=96 h=0 text=BEC font=768 align=0 color=8160916
+label shown x=619 y=216 w=35 h=0 text=(V) font=768 align=16 color=8160916
+label shown x=558 y=260 w=96 h=0 text=7.9 font=1280 align=0 color=16777215
+label shown x=558 y=332 w=96 h=0 text=min 7.9 font=768 align=0 color=8160916
+label shown x=682 y=216 w=96 h=0 text=ESC T font=768 align=0 color=8160916
+label shown x=743 y=216 w=35 h=0 text=(°C) font=768 align=16 color=8160916
+label shown x=682 y=260 w=96 h=0 text=101 font=1280 align=0 color=16777215
+label shown x=682 y=332 w=96 h=0 text=max 101 font=768 align=0 color=15774761
+label shown x=10 y=368 w=780 h=0 text=BATTERY · P1 · 6S · 23.7V · 1400 mAh used font=768 align=0 color=8160916
+rectangle shown x=10 y=392 w=780 h=44 color=855569 filled=1 rounded=5 thickness=1
+rectangle shown x=10 y=392 w=780 h=44 color=2764083 filled=0 rounded=5 thickness=1
+rectangle shown x=12 y=394 w=485 h=40 color=2278750 filled=1 rounded=3 thickness=0
+label shown x=12 y=394 w=485 h=0 text=62% font=1024 align=32 color=0
+label shown x=10 y=440 w=60 h=0 text=0% font=768 align=0 color=8160916
+label shown x=175 y=440 w=60 h=0 text=25% font=768 align=32 color=8160916
+label shown x=370 y=440 w=60 h=0 text=50% font=768 align=32 color=8160916
+label shown x=565 y=440 w=60 h=0 text=75% font=768 align=32 color=8160916
+label shown x=730 y=440 w=60 h=0 text=100% font=768 align=16 color=8160916
+== transparent #2
+label shown x=10 y=6 w=260 h=0 text=Layout M2 font=1024 align=0 color=16777215
+label shown x=300 y=-1 w=200 h=0 text=12:34 font=1280 align=32 color=16777215
+label shown x=500 y=5 w=200 h=0 text=ARMED font=1024 align=32 color=15774761
+button shown x=708 y=0 w=56 h=52 text= color=0 textColor=16777215 cornerRadius=4
+rectangle shown x=720 y=30 w=6 h=6 color=2278750 filled=1 rounded=0 thickness=0
+rectangle shown x=730 y=26 w=6 h=10 color=2278750 filled=1 rounded=0 thickness=0
+rectangle shown x=740 y=22 w=6 h=14 color=2278750 filled=1 rounded=0 thickness=0
+rectangle shown x=750 y=18 w=6 h=18 color=2278750 filled=1 rounded=0 thickness=0
+rectangle shown x=770 y=14 w=20 h=28 color=855569 filled=1 rounded=3 thickness=1
+rectangle shown x=770 y=14 w=20 h=28 color=8160916 filled=0 rounded=3 thickness=1
+rectangle shown x=775 y=10 w=10 h=3 color=8160916 filled=1 rounded=1 thickness=0
+rectangle shown x=772 y=23 w=16 h=17 color=2278750 filled=1 rounded=2 thickness=0
+hline shown x=0 y=46 w=800 h=1 color=2764083
+rectangle shown x=10 y=56 w=280 h=180 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=10 y=56 w=280 h=180 color=2764083 filled=0 rounded=7 thickness=1
+image shown x=14 y=60 w=272 h=144 fill=false
+label shown x=10 y=124 w=280 h=0 text=no model image font=768 align=32 color=8160916
+hline shown x=18 y=208 w=264 h=1 color=2764083
+label shown x=10 y=213 w=280 h=0 text=0 Flights · P1 font=768 align=32 color=16777215
+rectangle shown x=10 y=246 w=280 h=108 color=797206 filled=1 rounded=7 thickness=1
+rectangle shown x=10 y=246 w=280 h=108 color=1920298 filled=0 rounded=7 thickness=1
+label shown x=10 y=260 w=280 h=0 text=GOVERNOR font=1024 align=32 color=6280124
+label shown x=10 y=296 w=280 h=0 text=ACTIVE font=1280 align=32 color=2278750
+rectangle shown x=300 y=56 w=490 h=140 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=300 y=56 w=490 h=140 color=2764083 filled=0 rounded=7 thickness=1
+label shown x=314 y=59 w=285 h=0 text=HEADSPEED RPM font=1024 align=0 color=8160916
+label shown x=314 y=98 w=230 h=0 text=1850 font=1536 align=0 color=16777215
+label shown x=606 y=81 w=70 h=0 text=max font=1024 align=0 color=8160916
+label shown x=676 y=81 w=100 h=0 text=1850 font=1024 align=16 color=15774761
+label shown x=606 y=141 w=70 h=0 text=tail font=1024 align=0 color=8160916
+label shown x=676 y=141 w=100 h=0 text=8900 font=1024 align=16 color=16777215
+rectangle shown x=300 y=206 w=490 h=148 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=300 y=206 w=490 h=148 color=2764083 filled=0 rounded=7 thickness=1
+vline shown x=420 y=214 w=1 h=132 color=2764083
+vline shown x=544 y=214 w=1 h=132 color=2764083
+vline shown x=668 y=214 w=1 h=132 color=2764083
+label shown x=310 y=216 w=96 h=0 text=AMPS font=768 align=0 color=8160916
+label shown x=371 y=216 w=35 h=0 text=(A) font=768 align=16 color=8160916
+label shown x=310 y=260 w=96 h=0 text=118 font=1280 align=0 color=16777215
+label shown x=310 y=332 w=96 h=0 text=max 118 font=768 align=0 color=15774761
+label shown x=434 y=216 w=96 h=0 text=CELL font=768 align=0 color=8160916
+label shown x=495 y=216 w=35 h=0 text=(V) font=768 align=16 color=8160916
+label shown x=434 y=260 w=96 h=0 text=3.95 font=1280 align=0 color=16777215
+label shown x=434 y=332 w=96 h=0 text=min 3.95 font=768 align=0 color=8160916
+label shown x=558 y=216 w=96 h=0 text=BEC font=768 align=0 color=8160916
+label shown x=619 y=216 w=35 h=0 text=(V) font=768 align=16 color=8160916
+label shown x=558 y=260 w=96 h=0 text=7.9 font=1280 align=0 color=16777215
+label shown x=558 y=332 w=96 h=0 text=min 7.9 font=768 align=0 color=8160916
+label shown x=682 y=216 w=96 h=0 text=ESC T font=768 align=0 color=8160916
+label shown x=743 y=216 w=35 h=0 text=(°C) font=768 align=16 color=8160916
+label shown x=682 y=260 w=96 h=0 text=101 font=1280 align=0 color=16777215
+label shown x=682 y=332 w=96 h=0 text=max 101 font=768 align=0 color=15774761
+label shown x=10 y=368 w=780 h=0 text=BATTERY · P1 · 6S · 23.7V · 1400 mAh used font=768 align=0 color=8160916
+rectangle shown x=10 y=392 w=780 h=44 color=855569 filled=1 rounded=5 thickness=1
+rectangle shown x=10 y=392 w=780 h=44 color=2764083 filled=0 rounded=5 thickness=1
+rectangle shown x=12 y=394 w=485 h=40 color=2278750 filled=1 rounded=3 thickness=0
+label shown x=12 y=394 w=485 h=0 text=62% font=1024 align=32 color=0
+label shown x=10 y=440 w=60 h=0 text=0% font=768 align=0 color=8160916
+label shown x=175 y=440 w=60 h=0 text=25% font=768 align=32 color=8160916
+label shown x=370 y=440 w=60 h=0 text=50% font=768 align=32 color=8160916
+label shown x=565 y=440 w=60 h=0 text=75% font=768 align=32 color=8160916
+label shown x=730 y=440 w=60 h=0 text=100% font=768 align=16 color=8160916
+== elrs #1
+rectangle shown x=0 y=0 w=800 h=480 color=0 filled=1 rounded=0 thickness=0
+label shown x=10 y=6 w=260 h=0 text=Layout M2 font=1024 align=0 color=16777215
+label shown x=300 y=-1 w=200 h=0 text=12:34 font=1280 align=32 color=16777215
+label shown x=500 y=5 w=200 h=0 text=ARMED font=1024 align=32 color=15774761
+button shown x=708 y=0 w=56 h=52 text= color=0 textColor=16777215 cornerRadius=4
+rectangle shown x=720 y=30 w=6 h=6 color=2278750 filled=1 rounded=0 thickness=0
+rectangle shown x=730 y=26 w=6 h=10 color=2278750 filled=1 rounded=0 thickness=0
+rectangle shown x=740 y=22 w=6 h=14 color=2278750 filled=1 rounded=0 thickness=0
+rectangle shown x=750 y=18 w=6 h=18 color=2278750 filled=1 rounded=0 thickness=0
+rectangle shown x=770 y=14 w=20 h=28 color=855569 filled=1 rounded=3 thickness=1
+rectangle shown x=770 y=14 w=20 h=28 color=8160916 filled=0 rounded=3 thickness=1
+rectangle shown x=775 y=10 w=10 h=3 color=8160916 filled=1 rounded=1 thickness=0
+rectangle shown x=772 y=23 w=16 h=17 color=2278750 filled=1 rounded=2 thickness=0
+hline shown x=0 y=46 w=800 h=1 color=2764083
+rectangle shown x=10 y=56 w=250 h=298 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=10 y=56 w=250 h=298 color=2764083 filled=0 rounded=7 thickness=1
+label shown x=24 y=76 w=222 h=0 text=UPLINK LQ font=1024 align=32 color=6280124
+label shown x=24 y=130 w=222 h=0 text=95% font=1536 align=32 color=2278750
+label shown x=24 y=226 w=222 h=0 text=min 95% font=768 align=32 color=8160916
+label shown x=24 y=294 w=222 h=0 text=LINK ACTIVE font=1024 align=32 color=2278750
+rectangle shown x=270 y=56 w=168 h=91 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=270 y=56 w=168 h=91 color=2764083 filled=0 rounded=7 thickness=1
+label shown x=280 y=64 w=148 h=0 text=1RSS font=768 align=0 color=8160916
+label shown x=384 y=64 w=44 h=0 text=dBm font=768 align=16 color=8160916
+label shown x=280 y=92 w=148 h=0 text=-61 font=1024 align=32 color=16777215
+label shown x=280 y=123 w=148 h=0 text=min -61 font=768 align=32 color=8160916
+rectangle shown x=446 y=56 w=168 h=91 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=446 y=56 w=168 h=91 color=2764083 filled=0 rounded=7 thickness=1
+label shown x=456 y=64 w=148 h=0 text=2RSS font=768 align=0 color=8160916
+label shown x=560 y=64 w=44 h=0 text=dBm font=768 align=16 color=8160916
+label shown x=456 y=92 w=148 h=0 text=-65 font=1024 align=32 color=16777215
+label shown x=456 y=123 w=148 h=0 text=min -65 font=768 align=32 color=8160916
+rectangle shown x=622 y=56 w=168 h=91 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=622 y=56 w=168 h=91 color=2764083 filled=0 rounded=7 thickness=1
+label shown x=632 y=64 w=148 h=0 text=RSNR font=768 align=0 color=8160916
+label shown x=736 y=64 w=44 h=0 text=dB font=768 align=16 color=8160916
+label shown x=632 y=92 w=148 h=0 text=9 font=1024 align=32 color=16777215
+label shown x=632 y=123 w=148 h=0 text=min 9 font=768 align=32 color=8160916
+rectangle shown x=270 y=155 w=168 h=91 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=270 y=155 w=168 h=91 color=2764083 filled=0 rounded=7 thickness=1
+label shown x=280 y=163 w=148 h=0 text=RF MODE font=768 align=0 color=8160916
+label shown x=384 y=163 w=44 h=0 text=index font=768 align=16 color=8160916
+label shown x=280 y=191 w=148 h=0 text=7 font=1024 align=32 color=16777215
+label shown x=280 y=222 w=148 h=0 text= font=768 align=32 color=8160916
+rectangle shown x=446 y=155 w=168 h=91 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=446 y=155 w=168 h=91 color=2764083 filled=0 rounded=7 thickness=1
+label shown x=456 y=163 w=148 h=0 text=TX POWER font=768 align=0 color=8160916
+label shown x=560 y=163 w=44 h=0 text=mW font=768 align=16 color=8160916
+label shown x=456 y=191 w=148 h=0 text=250 font=1024 align=32 color=16777215
+label shown x=456 y=222 w=148 h=0 text=max 250 font=768 align=32 color=8160916
+rectangle shown x=622 y=155 w=168 h=91 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=622 y=155 w=168 h=91 color=2764083 filled=0 rounded=7 thickness=1
+label shown x=632 y=163 w=148 h=0 text=RX ANTENNA font=768 align=0 color=8160916
+label shown x=736 y=163 w=44 h=0 text= font=768 align=16 color=8160916
+label shown x=632 y=191 w=148 h=0 text=A2 font=1024 align=32 color=16777215
+label shown x=632 y=222 w=148 h=0 text= font=768 align=32 color=8160916
+rectangle shown x=270 y=256 w=168 h=98 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=270 y=256 w=168 h=98 color=2764083 filled=0 rounded=7 thickness=1
+label shown x=280 y=264 w=148 h=0 text=TQly font=768 align=0 color=8160916
+label shown x=384 y=264 w=44 h=0 text=% font=768 align=16 color=8160916
+label shown x=280 y=292 w=148 h=0 text=88% font=1024 align=32 color=2278750
+label shown x=280 y=330 w=148 h=0 text=min 88% font=768 align=32 color=8160916
+rectangle shown x=446 y=256 w=168 h=98 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=446 y=256 w=168 h=98 color=2764083 filled=0 rounded=7 thickness=1
+label shown x=456 y=264 w=148 h=0 text=TRSS font=768 align=0 color=8160916
+label shown x=560 y=264 w=44 h=0 text=dBm font=768 align=16 color=8160916
+label shown x=456 y=292 w=148 h=0 text=-70 font=1024 align=32 color=16777215
+label shown x=456 y=330 w=148 h=0 text=min -70 font=768 align=32 color=8160916
+rectangle shown x=622 y=256 w=168 h=98 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=622 y=256 w=168 h=98 color=2764083 filled=0 rounded=7 thickness=1
+label shown x=632 y=264 w=148 h=0 text=TSNR font=768 align=0 color=8160916
+label shown x=736 y=264 w=44 h=0 text=dB font=768 align=16 color=8160916
+label shown x=632 y=292 w=148 h=0 text=6 font=1024 align=32 color=16777215
+label shown x=632 y=330 w=148 h=0 text=min 6 font=768 align=32 color=8160916
+rectangle shown x=10 y=366 w=780 h=96 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=10 y=366 w=780 h=96 color=2764083 filled=0 rounded=7 thickness=1
+label shown x=24 y=382 w=752 h=0 text=LINK DIAGNOSTICS font=1024 align=32 color=6280124
+label shown x=24 y=426 w=752 h=0 text=UPLINK ACTIVE  ·  DOWNLINK ACTIVE font=768 align=32 color=16777215
+== elrs #2
+rectangle shown x=0 y=0 w=800 h=480 color=0 filled=1 rounded=0 thickness=0
+label shown x=10 y=6 w=260 h=0 text=Layout M2 font=1024 align=0 color=16777215
+label shown x=300 y=-1 w=200 h=0 text=12:34 font=1280 align=32 color=16777215
+label shown x=500 y=5 w=200 h=0 text=NO ARM TELE font=1024 align=32 color=8160916
+button shown x=708 y=0 w=56 h=52 text= color=0 textColor=16777215 cornerRadius=4
+rectangle shown x=720 y=30 w=6 h=6 color=2764083 filled=1 rounded=0 thickness=0
+rectangle shown x=730 y=26 w=6 h=10 color=2764083 filled=1 rounded=0 thickness=0
+rectangle shown x=740 y=22 w=6 h=14 color=2764083 filled=1 rounded=0 thickness=0
+rectangle shown x=750 y=18 w=6 h=18 color=2764083 filled=1 rounded=0 thickness=0
+rectangle shown x=770 y=14 w=20 h=28 color=855569 filled=1 rounded=3 thickness=1
+rectangle shown x=770 y=14 w=20 h=28 color=8160916 filled=0 rounded=3 thickness=1
+rectangle shown x=775 y=10 w=10 h=3 color=8160916 filled=1 rounded=1 thickness=0
+rectangle shown x=772 y=23 w=16 h=17 color=2278750 filled=1 rounded=2 thickness=0
+hline shown x=0 y=46 w=800 h=1 color=2764083
+rectangle shown x=10 y=56 w=250 h=298 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=10 y=56 w=250 h=298 color=2764083 filled=0 rounded=7 thickness=1
+label shown x=24 y=76 w=222 h=0 text=UPLINK LQ font=1024 align=32 color=6280124
+label shown x=24 y=130 w=222 h=0 text=-- font=1536 align=32 color=8160916
+label shown x=24 y=226 w=222 h=0 text=min 95% font=768 align=32 color=8160916
+label shown x=24 y=294 w=222 h=0 text=NO DATA font=1024 align=32 color=8160916
+rectangle shown x=270 y=56 w=168 h=91 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=270 y=56 w=168 h=91 color=2764083 filled=0 rounded=7 thickness=1
+label shown x=280 y=64 w=148 h=0 text=1RSS font=768 align=0 color=8160916
+label shown x=384 y=64 w=44 h=0 text=dBm font=768 align=16 color=8160916
+label shown x=280 y=92 w=148 h=0 text=-- font=1024 align=32 color=8160916
+label shown x=280 y=123 w=148 h=0 text=min -61 font=768 align=32 color=8160916
+rectangle shown x=446 y=56 w=168 h=91 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=446 y=56 w=168 h=91 color=2764083 filled=0 rounded=7 thickness=1
+label shown x=456 y=64 w=148 h=0 text=2RSS font=768 align=0 color=8160916
+label shown x=560 y=64 w=44 h=0 text=dBm font=768 align=16 color=8160916
+label shown x=456 y=92 w=148 h=0 text=-- font=1024 align=32 color=8160916
+label shown x=456 y=123 w=148 h=0 text=min -65 font=768 align=32 color=8160916
+rectangle shown x=622 y=56 w=168 h=91 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=622 y=56 w=168 h=91 color=2764083 filled=0 rounded=7 thickness=1
+label shown x=632 y=64 w=148 h=0 text=RSNR font=768 align=0 color=8160916
+label shown x=736 y=64 w=44 h=0 text=dB font=768 align=16 color=8160916
+label shown x=632 y=92 w=148 h=0 text=-- font=1024 align=32 color=8160916
+label shown x=632 y=123 w=148 h=0 text=min 9 font=768 align=32 color=8160916
+rectangle shown x=270 y=155 w=168 h=91 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=270 y=155 w=168 h=91 color=2764083 filled=0 rounded=7 thickness=1
+label shown x=280 y=163 w=148 h=0 text=RF MODE font=768 align=0 color=8160916
+label shown x=384 y=163 w=44 h=0 text=index font=768 align=16 color=8160916
+label shown x=280 y=191 w=148 h=0 text=-- font=1024 align=32 color=8160916
+label shown x=280 y=222 w=148 h=0 text= font=768 align=32 color=8160916
+rectangle shown x=446 y=155 w=168 h=91 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=446 y=155 w=168 h=91 color=2764083 filled=0 rounded=7 thickness=1
+label shown x=456 y=163 w=148 h=0 text=TX POWER font=768 align=0 color=8160916
+label shown x=560 y=163 w=44 h=0 text=mW font=768 align=16 color=8160916
+label shown x=456 y=191 w=148 h=0 text=-- font=1024 align=32 color=8160916
+label shown x=456 y=222 w=148 h=0 text=max 250 font=768 align=32 color=8160916
+rectangle shown x=622 y=155 w=168 h=91 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=622 y=155 w=168 h=91 color=2764083 filled=0 rounded=7 thickness=1
+label shown x=632 y=163 w=148 h=0 text=RX ANTENNA font=768 align=0 color=8160916
+label shown x=736 y=163 w=44 h=0 text= font=768 align=16 color=8160916
+label shown x=632 y=191 w=148 h=0 text=-- font=1024 align=32 color=8160916
+label shown x=632 y=222 w=148 h=0 text= font=768 align=32 color=8160916
+rectangle shown x=270 y=256 w=168 h=98 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=270 y=256 w=168 h=98 color=2764083 filled=0 rounded=7 thickness=1
+label shown x=280 y=264 w=148 h=0 text=TQly font=768 align=0 color=8160916
+label shown x=384 y=264 w=44 h=0 text=% font=768 align=16 color=8160916
+label shown x=280 y=292 w=148 h=0 text=-- font=1024 align=32 color=8160916
+label shown x=280 y=330 w=148 h=0 text=min 88% font=768 align=32 color=8160916
+rectangle shown x=446 y=256 w=168 h=98 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=446 y=256 w=168 h=98 color=2764083 filled=0 rounded=7 thickness=1
+label shown x=456 y=264 w=148 h=0 text=TRSS font=768 align=0 color=8160916
+label shown x=560 y=264 w=44 h=0 text=dBm font=768 align=16 color=8160916
+label shown x=456 y=292 w=148 h=0 text=-- font=1024 align=32 color=8160916
+label shown x=456 y=330 w=148 h=0 text=min -70 font=768 align=32 color=8160916
+rectangle shown x=622 y=256 w=168 h=98 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=622 y=256 w=168 h=98 color=2764083 filled=0 rounded=7 thickness=1
+label shown x=632 y=264 w=148 h=0 text=TSNR font=768 align=0 color=8160916
+label shown x=736 y=264 w=44 h=0 text=dB font=768 align=16 color=8160916
+label shown x=632 y=292 w=148 h=0 text=-- font=1024 align=32 color=8160916
+label shown x=632 y=330 w=148 h=0 text=min 6 font=768 align=32 color=8160916
+rectangle shown x=10 y=366 w=780 h=96 color=855569 filled=1 rounded=7 thickness=1
+rectangle shown x=10 y=366 w=780 h=96 color=2764083 filled=0 rounded=7 thickness=1
+label shown x=24 y=382 w=752 h=0 text=LINK DIAGNOSTICS font=1024 align=32 color=6280124
+label shown x=24 y=426 w=752 h=0 text=Waiting for ExpressLRS telemetry font=768 align=32 color=8160916
