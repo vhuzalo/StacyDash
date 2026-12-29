@@ -30,7 +30,7 @@ O widget foi feito para rádios coloridos com tela **800 × 480** e utiliza a in
 - alertas por voz e vibração para a bateria;
 - alertas por vibração para temperatura do ESC e baixa tensão do BEC;
 - controle opcional dos LEDs RGB do rádio conforme o estado de arm;
-- perfil Nitro com barra e alerta próprios para a bateria do receptor;
+- perfil Nitro com barra e alerta próprios para a bateria do receptor e dois campos de temperatura (`Temp 1` e `Temp 2`);
 - 18 opções de tema, incluindo fundo transparente;
 - atualização da telemetria e das estatísticas em segundo plano.
 
@@ -58,7 +58,9 @@ set telemetry_sensors = 3,4,5,6,7,8,43,50,60,88,90,91,99,95,96,15,93,61,0,0,0,0,
 | `Curr` | corrente e máximo da sessão |
 | `Capa` | capacidade consumida em mAh |
 | `Bat%` | percentual calculado pelo Rotorflight/Smart Fuel |
-| `Tesc` | temperatura do ESC e máximo da sessão |
+| `Tesc` | temperatura do ESC e máximo da sessão no perfil Electric; alerta de temperatura do ESC nos dois perfis |
+| `EscT` | campo `Temp 1` do perfil Nitro e máximo da sessão |
+| `BecT` | campo `Temp 2` do perfil Nitro e máximo da sessão |
 | `Gov` | estado do governor e validação do estado do motor |
 | `Thr` | percentual de throttle usado como fallback visual quando `Gov` não está disponível |
 | `ARM` | estado armado/desarmado (`1` e `3` são tratados como armado) |
@@ -89,7 +91,9 @@ A topbar mostra `ARMED` ou `DISARMED` a partir de `ARM`. Quando houver flags pub
 
 O sensor `PID#` é exibido junto ao contador de voos; por exemplo, `10 Flights · P2`. Alterações de arm, governor e perfil podem ser anunciadas pelos mesmos áudios utilizados no DBK quando suas respectivas opções de voz estiverem ativadas. O primeiro valor recebido apenas inicializa o estado, evitando anúncios indevidos ao abrir ou recarregar o widget.
 
-No perfil Nitro, `Vbec` é tratado como a tensão total de uma bateria de receptor 2S. Os limites mínimo e máximo são configuráveis no widget.
+No perfil Nitro, `Vbec` é tratado como a tensão total de uma bateria de receptor 2S. Os limites mínimo e máximo são configuráveis no widget. A tensão total, a tensão por célula e o mínimo aparecem na barra inferior; os campos `AMPS`, `CELL`, `BEC` e `ESC T` do perfil Electric não são exibidos.
+
+No lugar deles, o perfil Nitro mostra `Temp 1` (sensor `EscT`) e `Temp 2` (sensor `BecT`), na unidade configurada no sensor do EdgeTX (°C ou °F). O comando acima não inclui esses dois sensores: para usá-los, troque dois dos zeros por `23` (`EscT`) e `24` (`BecT`). O Rotorflight envia 0 °C quando o ESC não informa a temperatura; por isso, uma leitura de 0 °C aparece como `--`.
 
 ### OMPHOBBY
 

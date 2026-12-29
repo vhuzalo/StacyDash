@@ -141,6 +141,7 @@ local S = {
   rpmMax = 0,
   currMax = 0, tempMax = 0,
   becMin = nil, cellMin = nil, packMin = nil,
+  nitroTempMax = {},
 }
 local D = {
   adjustedPercent = 0,
@@ -303,6 +304,7 @@ local SAFETY = {
   batteryAlertCooldown = 220, -- comfortably longer than the percentage clips
   batteryHapticThreshold = 10,
   batteryPercentUnit = rawget(_G, "UNIT_PERCENT") or 13,
+  fahrenheitUnit = _G.UNIT_FAHRENHEIT or 12,
   rxLowArmTicks = 200,        -- low receiver pack must persist for 2.0s
   rxLowHapticInterval = 20,   -- then buzz every 0.2s while it stays low
   escTempThreshold = 110,
@@ -576,6 +578,9 @@ local ROTORFLIGHT_SENSOR = {
   -- enabled, this is the FC's sag-compensated/rate-limited estimate.
   batteryPercent   = "Bat%",
   escTemperature   = "Tesc",
+  -- Display-only pair for the Nitro tiles; ESC alerts keep using Tesc.
+  nitroTemp1       = "EscT",
+  nitroTemp2       = "BecT",
   governorMode     = "Gov",
   -- Used as a display fallback when Rotorflight is running without a governor.
   -- A valid Gov state remains authoritative whenever it is available.
@@ -732,6 +737,29 @@ local function getTemp()
   if not sane then v = 0 end
   D.tempValid = sane
   F.temp = v
+  return v
+end
+MODULE.nitroTemps = {
+  { key = "nitroTemp1", label = "Temp 1", maxSlot = "nitroTemp1Max" },
+  { key = "nitroTemp2", label = "Temp 2", maxSlot = "nitroTemp2Max" },
+}
+-- Returns nil without a usable reading. The FC sends an unsigned byte and
+-- publishes 0 °C when the ESC reports nothing, so zero is "no data" here.
+function MODULE.getNitroTemp(temp)
+  local v = F[temp.key]
+  if v ~= nil then return v or nil end
+  v = getSensorNumber(temp.key)
+  if v == nil then
+    temp.unit = nil
+  elseif temp.unit == nil and getFieldInfoFn then
+    -- EdgeTX already converts the value to the unit configured on the sensor.
+    local ok, info = pcall(getFieldInfoFn, activeSensorName(temp.key))
+    temp.unit = ok and type(info) == "table" and info.unit or nil
+  end
+  local minimum, maximum = 0, 250
+  if temp.unit == SAFETY.fahrenheitUnit then minimum, maximum = 32, 482 end
+  if v ~= nil and (v <= minimum or v > maximum) then v = nil end
+  F[temp.key] = v or false
   return v
 end
 local function getBec()
@@ -1592,6 +1620,7 @@ local function resetSessionStats()
   S.becMin  = nil
   S.cellMin = nil
   S.packMin = nil
+  S.nitroTempMax = {}
   MODULE.elrsService:reset()
 end
 local function resetSessionEvidence()
@@ -1973,6 +2002,12 @@ local function updateStats()
   if D.currentValid and c > S.currMax then S.currMax = c end
   local t = getTemp()
   if D.tempValid and t > S.tempMax then S.tempMax = t end
+  if OPT.heliType == HELI_NITRO then
+    for i, temp in ipairs(MODULE.nitroTemps) do
+      local v = MODULE.getNitroTemp(temp)
+      if v and v > (S.nitroTempMax[i] or 0) then S.nitroTempMax[i] = v end
+    end
+  end
   local b = getBec()
   if D.becValid and (S.becMin == nil or b < S.becMin) then S.becMin = b end
   local mc = getCellVoltage()
@@ -2190,27 +2225,37 @@ end
 
 local function buildTile(x, y, w, h, label, unit)
   newLabel(x + 10, y + 10, w - 20, label, SMLSIZE, C_DIM)
-  newLabel(x + w - 45, y + 10, 35, unit, SMLSIZE, C_DIM, RIGHT)
+  local unitLabel = newLabel(x + w - 45, y + 10, 35, unit, SMLSIZE, C_DIM, RIGHT)
   return {
+    unit = unitLabel,
     value = newLabel(x + 10, y + 54, w - 20, "", MIDSIZE + BOLD, C_TEXT),
     footer = newLabel(x + 10, y + h - 22, w - 20, "", SMLSIZE, C_DIM),
   }
 end
 local function buildTiles()
   local t = L.tiles
-  local n = 4
+  local nitro = OPT.heliType == HELI_NITRO
+  local n = nitro and #MODULE.nitroTemps or 4
   local w = math.floor((t.w - (n-1) * t.gap) / n)
-  local becLabel = OPT.heliType == HELI_NITRO and "BATT" or "BEC"
   local voltageLabel = OPT.heliType == HELI_BETAFLIGHT and "VBAT" or "CELL"
   newPanel(t.x, t.y, t.w, t.h, C_TILE, C_LINE, t.r)
   for i = 1, n - 1 do
     local dx = t.x + (w + t.gap) * i - math.floor(t.gap / 2)
     lvgl.vline({ x=dx, y=t.y + 8, w=1, h=t.h - 16, color=C_LINE })
   end
+  if nitro then
+    V.tiles = {}
+    for i, temp in ipairs(MODULE.nitroTemps) do
+      temp.unit = nil -- pick up a sensor unit edited since the last build
+      V.tiles[i] = buildTile(t.x + (w + t.gap) * (i - 1), t.y, w, t.h,
+                             temp.label, "(°C)")
+    end
+    return
+  end
   V.tiles = {
     buildTile(t.x,                         t.y, w, t.h, "AMPS",  "(A)"),
     buildTile(t.x + (w + t.gap),          t.y, w, t.h, voltageLabel, "(V)"),
-    buildTile(t.x + (w + t.gap) * 2,      t.y, w, t.h, becLabel, "(V)"),
+    buildTile(t.x + (w + t.gap) * 2,      t.y, w, t.h, "BEC", "(V)"),
     buildTile(t.x + (w + t.gap) * 3,      t.y, w, t.h, "ESC T", "(°C)"),
   }
 end
@@ -2229,6 +2274,8 @@ local function buildBottom()
   local B = V.bottom
   if OPT.battBarMode == 1 then
     B.mode = "nitro"
+    -- Separate label: a setup warning must never hide the live Rx voltage.
+    B.warning = newLabel(x + 150, y + 2, w - 150, "", SMLSIZE, C_RED, RIGHT)
     B.minimum = newLabel(x, barY + barH + 4, 220, "", SMLSIZE, C_DIM)
     B.range = newLabel(x + w - 220, barY + barH + 4, 220,
                        string.format("%.1fV - %.1fV", OPT.rxPackMin, OPT.rxPackMax),
@@ -2259,14 +2306,19 @@ local function updateBottom()
     configWarning = "CHECK RX PACK SETTINGS"
   end
   if B.mode == "nitro" then
-    local hasRx = OPT.rxPackValid and D.rxVoltage ~= nil and D.rxVoltage > 0
+    local hasVoltage = D.rxVoltage ~= nil and D.rxVoltage > 0
+    local hasRx = OPT.rxPackValid and hasVoltage
     local rxV, rxCV, pct = D.rxVoltage or 0, D.rxCellVoltage or 0, D.rxPercent or 0
-    local header = hasRx
-                   and string.format("Receiver Battery · %.2fV · %.2fV/cell", rxV, rxCV)
-                   or "Receiver Battery · no data"
-    setLabel(B.header,
-             configWarning or header,
-             configWarning and C_RED or C_DIM)
+    local header
+    if configWarning then
+      header = hasVoltage and string.format("RX · %.2fV", rxV) or "RX · no data"
+    else
+      header = hasVoltage
+               and string.format("Receiver Battery · %.2fV · %.2fV/cell", rxV, rxCV)
+               or "Receiver Battery · no data"
+    end
+    setLabel(B.header, header, C_DIM)
+    setLabel(B.warning, configWarning or "", C_RED)
     local fillW = math.floor((B.w - 4) * pct / 100)
     setObject(B.fill, { w=math.max(1, fillW), h=B.barH - 4, color=batColor(pct) })
     setVisible(B.fill, hasRx and fillW > 0)
@@ -2399,19 +2451,21 @@ local function updateUiState()
            D.tailRpmValid and C_TEXT or C_DIM)
 
   if OPT.battBarMode == 1 then
-    setLabel(V.tiles[1].value, "--", C_DIM, nil, nil, nil, nil, CENTERED)
-    setLabel(V.tiles[1].footer, "", C_DIM)
-    local rxCell = D.rxCellVoltage
-    local rxCellMin = D.minRxVoltage and (D.minRxVoltage / 2) or nil
-    if rxCell and rxCell > 0 then
-      setLabel(V.tiles[2].value, string.format("%.2f", rxCell), C_TEXT,
-               nil, nil, nil, nil, 0)
-    else
-      setLabel(V.tiles[2].value, "--", C_DIM,
-               nil, nil, nil, nil, CENTERED)
+    for i, temp in ipairs(MODULE.nitroTemps) do
+      local tile, v = V.tiles[i], MODULE.getNitroTemp(temp)
+      local tempMax = S.nitroTempMax[i]
+      if v then
+        setLabel(tile.unit, temp.unit == SAFETY.fahrenheitUnit and "(°F)" or "(°C)")
+        setLabel(tile.value, tostring(math.floor(v)), C_TEXT,
+                 nil, nil, nil, nil, 0)
+        setLabel(tile.footer,
+                 tempMax and fmtNum(temp.maxSlot, "max %d", math.floor(tempMax))
+                         or "max --", C_YELLOW)
+      else
+        setLabel(tile.value, "--", C_DIM, nil, nil, nil, nil, CENTERED)
+        setLabel(tile.footer, "", C_DIM)
+      end
     end
-    setLabel(V.tiles[2].footer,
-             rxCellMin and string.format("min %.2f", rxCellMin) or "min --", C_DIM)
   else
     local curr = getCurr()
     if D.currentValid then
@@ -2445,24 +2499,21 @@ local function updateUiState()
                     or fmtNum("cellMin", "min %.2f", cellMin))
                or "min --", C_DIM)
   end
-  local bec = getBec()
-  local becColor = C_TEXT
-  if bec and bec > 0 then
-    if bec < 4.8 then becColor = C_RED elseif bec < 5.1 then becColor = C_YELLOW end
-  end
-  if D.becValid then
-    setLabel(V.tiles[3].value, string.format("%.1f", bec), becColor)
-    local becMin = statBecMin()
-    setLabel(V.tiles[3].footer,
-             becMin and fmtNum("becMin", "min %.1f", becMin) or "min --", C_DIM)
-  else
-    setLabel(V.tiles[3].value, "--", C_DIM, nil, nil, nil, nil, CENTERED)
-    setLabel(V.tiles[3].footer, "", C_DIM)
-  end
-  if OPT.battBarMode == 1 then
-    setLabel(V.tiles[4].value, "--", C_DIM, nil, nil, nil, nil, CENTERED)
-    setLabel(V.tiles[4].footer, "", C_DIM)
-  else
+  if OPT.battBarMode ~= 1 then
+    local bec = getBec()
+    local becColor = C_TEXT
+    if bec and bec > 0 then
+      if bec < 4.8 then becColor = C_RED elseif bec < 5.1 then becColor = C_YELLOW end
+    end
+    if D.becValid then
+      setLabel(V.tiles[3].value, string.format("%.1f", bec), becColor)
+      local becMin = statBecMin()
+      setLabel(V.tiles[3].footer,
+               becMin and fmtNum("becMin", "min %.1f", becMin) or "min --", C_DIM)
+    else
+      setLabel(V.tiles[3].value, "--", C_DIM, nil, nil, nil, nil, CENTERED)
+      setLabel(V.tiles[3].footer, "", C_DIM)
+    end
     local temp, tempMax = getTemp(), statTempMax()
     if D.tempValid then
       setLabel(V.tiles[4].value, tostring(math.floor(temp)), C_TEXT)
@@ -2666,7 +2717,7 @@ end
 -- Telemetry sensor sources are intentionally omitted: the widget auto-detects standard
 -- Rotorflight sensor names (Hspd, Tspd, Vbec, Vcel, Cel#, Curr, Capa, Bat%,
 -- Tesc, Gov, Thr, ARM, ARMD, PID#, BAT#, Vbat, and RQly). Nitro Rx pack
--- voltage uses Vbec only.
+-- voltage uses Vbec only, and its two temperature tiles use EscT and BecT.
 -- OMPHOBBY uses NR, RxBt, Curr, Capa, Bat%, and Tmp; its cell count comes
 -- from M1/M2 in the model name, and it has no tail-RPM telemetry source.
 -- Betaflight CRSF/ELRS uses RxBt, Curr, Capa, and Bat%; RxBt is total VBAT.
